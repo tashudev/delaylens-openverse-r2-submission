@@ -1,0 +1,58 @@
+{
+  "scope": "One local cloud process, localhost actual HTTP timings. Warmup then limited bounded requests. No public load test, not a production throughput guarantee. Model inference benchmark differs from HTTP latency.",
+  "runtime": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "thread_limits": 2,
+  "workloads": [
+    {
+      "workload": "single shipment",
+      "concurrency": 1,
+      "requests": 32,
+      "responses_200": 32,
+      "p50_http_ms": 15.93,
+      "p95_http_ms": 20.85,
+      "req_per_sec": 61.33
+    },
+    {
+      "workload": "single shipment",
+      "concurrency": 4,
+      "requests": 32,
+      "responses_200": 32,
+      "p50_http_ms": 58.73,
+      "p95_http_ms": 126.9,
+      "req_per_sec": 59.77
+    },
+    {
+      "workload": "single shipment",
+      "concurrency": 8,
+      "requests": 32,
+      "responses_200": 32,
+      "p50_http_ms": 179.52,
+      "p95_http_ms": 417.0,
+      "req_per_sec": 35.7
+    },
+    {
+      "workload": "80-shipment allocation",
+      "concurrency": 4,
+      "requests": 12,
+      "responses_200": 12,
+      "p50_http_ms": 126.56,
+      "p95_http_ms": 179.74,
+      "req_per_sec": 28.45
+    }
+  ],
+  "training_concurrency": {
+    "simultaneous_http_statuses": [
+      200,
+      409
+    ],
+    "other_inference_verified": true,
+    "retry_status": 200
+  },
+  "failure_recovery": {
+    "invalid_input": 422,
+    "oversize": 413,
+    "unknown_session": 404,
+    "valid_retry": 200
+  },
+  "model_sha256": "aa0be4a1ea917f4afec2e3b2aa7a2025f681c811c76098b4ca2774b9e6086665"
+}

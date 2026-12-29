@@ -1,0 +1,108 @@
+{
+  "scope": "Retrospective sensitivity audit on the already inspected DataCo period, not independent prospective validation. Frozen artifacts; no model or threshold selection based on these findings. Order status used only for retrospective eligibility sensitivity, never an input. Mode/hour rule uses training-only smoothed rates; the design was motivated by known structural patterns, so results are exploratory. Not promoted.",
+  "source_doi": "10.17632/8gx2fvg2k6.5",
+  "source_integrity": "verified original SHA-256 with CRLF normalization",
+  "excluded_audit_cancelled_fraud": 623,
+  "fixed_models": {
+    "original_sha256": "aa0be4a1ea917f4afec2e3b2aa7a2025f681c811c76098b4ca2774b9e6086665",
+    "challenger_sha256": "198b22cb2c79dcf0b794e377a998e7cbfea19530fd16fc3418c09594f156950c"
+  },
+  "results": {
+    "validation_all": {
+      "rows": 9274,
+      "late": 5267,
+      "original_ml": {
+        "ap": 0.8309986769466038,
+        "brier": 0.18939796557832794,
+        "review_budget_20": 1854,
+        "late_caught_20": 1769,
+        "late_missed_20": 3498
+      },
+      "enriched_challenger": {
+        "ap": 0.8529108961659055,
+        "brier": 0.17609107716118752,
+        "review_budget_20": 1854,
+        "late_caught_20": 1817,
+        "late_missed_20": 3450
+      },
+      "mode_only_rule": {
+        "ap": 0.7805066235432367,
+        "brier": 0.1892424823828959,
+        "review_budget_20": 1854,
+        "late_caught_20": 1768,
+        "late_missed_20": 3499
+      },
+      "mode_hour_smoothed_rule": {
+        "ap": 0.8468995255522933,
+        "brier": 0.1771470887583755,
+        "review_budget_20": 1854,
+        "late_caught_20": 1779,
+        "late_missed_20": 3488
+      }
+    },
+    "audit_all": {
+      "rows": 14295,
+      "late": 8257,
+      "original_ml": {
+        "ap": 0.8372376874571228,
+        "brier": 0.18825959460329203,
+        "review_budget_20": 2859,
+        "late_caught_20": 2722,
+        "late_missed_20": 5535
+      },
+      "enriched_challenger": {
+        "ap": 0.8600478876245619,
+        "brier": 0.17442285500723878,
+        "review_budget_20": 2859,
+        "late_caught_20": 2817,
+        "late_missed_20": 5440
+      },
+      "mode_only_rule": {
+        "ap": 0.7883707317276512,
+        "brier": 0.18782961022138292,
+        "review_budget_20": 2859,
+        "late_caught_20": 2726,
+        "late_missed_20": 5531
+      },
+      "mode_hour_smoothed_rule": {
+        "ap": 0.8520599078008491,
+        "brier": 0.17541583816414252,
+        "review_budget_20": 2859,
+        "late_caught_20": 2748,
+        "late_missed_20": 5509
+      }
+    },
+    "audit_excluding_cancelled_or_fraud": {
+      "rows": 13672,
+      "late": 7870,
+      "original_ml": {
+        "ap": 0.8361442538730579,
+        "brier": 0.18830898029205545,
+        "review_budget_20": 2734,
+        "late_caught_20": 2601,
+        "late_missed_20": 5269
+      },
+      "enriched_challenger": {
+        "ap": 0.859221466130649,
+        "brier": 0.1745493451555577,
+        "review_budget_20": 2734,
+        "late_caught_20": 2688,
+        "late_missed_20": 5182
+      },
+      "mode_only_rule": {
+        "ap": 0.787307850583161,
+        "brier": 0.18781039550869918,
+        "review_budget_20": 2734,
+        "late_caught_20": 2602,
+        "late_missed_20": 5268
+      },
+      "mode_hour_smoothed_rule": {
+        "ap": 0.8512565830867279,
+        "brier": 0.17552199334694066,
+        "review_budget_20": 2734,
+        "late_caught_20": 2626,
+        "late_missed_20": 5244
+      }
+    }
+  }
+}

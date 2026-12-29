@@ -1,0 +1,19 @@
+# DelayLens | Round 3 release evidence (candidate, not submitted)
+## One-line story
+A capacity-aware pre-dispatch decision workbench. It prioritizes which shipments the team reviews, compares ML with genuinely strong train-only rules, keeps decisions human-owned, and lets the reviewer reproduce an actual experiment.
+
+## 90-second reviewer path
+- 0–12s: Overview: 14,295 historical orders, 20% capacity, 2,859 review slots. Adaptive train-only mode rule catches 2,726 recorded late orders (not prevented delays). Change capacity live.
+- 12–27s: Review Queue: included 80 historical shipments, allocate 28, compare strategy and inspect WHY; mark one as reviewed and export the audit.
+- 27–42s: Predict: actual API risk, pin a score, change a valid input, compare actual scores, disclose that hypothetical outcome is unknown.
+- 42–62s: Model Lab: original learned ranking AP 0.837 vs mode-only 0.788; stronger feature-enriched research challenger AP 0.860 and 2,817 caught vs 2,726 simple baseline at 20%; 2,748 mode/hour baseline, +69. After excluding 623 retrospectively identified cancelled/fraud audit orders, +62 over stronger rule. The published historical period has been previously inspected; descriptive weekly interval crosses zero. Independent company/period evidence still needed, challenger not deployed.
+- 62–84s: Train: validate documented 2,400 historical demo rows, fit actual models, select from validation, run held-out inference and reveal recorded outcome. Export exact model hash and final passport. Public hosting may be sample-only by design; local mode accepts anonymous valid CSV. The live access mode must be verified before showing.
+- 84–90s: End on human decision and reproducible evidence. No fake user counts, avoided delays, savings, contractual accuracy or performance guarantees.
+
+## Evidence
+Source DataCo SMART Supply Chain (2019) V5 https://data.mendeley.com/datasets/8gx2fvg2k6/5. Original hash verified; no raw personal data in archive. Shipping lateness means recorded shipping duration exceeding scheduled duration, not guaranteed destination ETA.
+- sensitivity_audit.py, sensitivity_report.json: exact frozen original and research model hashes, retrospective status exclusion, smoothed train-only mode/hour rule. No tuning on audit outcomes.
+- release_load_check.py, release_load_report.json: local single-process HTTP warmup then 96 single predictions across concurrency 1/4/8 plus 12 allocations of 80 shipments at concurrency 4, all HTTP 200 and correct scores/selection. Local p95 at eight concurrent requests 417 ms, not public deployment throughput. Two simultaneous training calls returned 200/409; recovery/retry successful. Invalid input 422, oversize 413, missing session 404, valid retry 200.
+- runtime_guard.py: bounded request size even for chunked body, security headers including CSP restricting external scripts/connects, inline existing UI script/style permitted; no eval, no raw submitted value in schema-validation errors. No public traffic tested.
+- Event rules: official Campus Code Unstop listing https://api.unstop.com/hackathons/openverse-26-campus-code-1821473 indicates Round 3 Dec 30–Jan 1, GitHub repo + live link + short demo video. Official NexusCode email Dec 28 requires Event IDE (https://ide.nexuscode.in/workspace?event=openverse26) and discloses activity/integrity metrics shared with organizers. Exact platform cutoff needs confirmation. No IDE sign-in, submission, repository creation, publication, or deployment done by this package.
+- External independent validation remains outstanding. The other primary e-commerce dataset https://data.mendeley.com/datasets/ggbkd8ck3x/1 provides order/shipped timestamps and SKU/quantity but not equivalent scheduled-day/shipping-mode feature contract in published metadata. Do not substitute or fabricate missing fields. Acquire compatible anonymous chronological labelled data and pre-register frozen evaluation.

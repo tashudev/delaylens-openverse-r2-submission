@@ -1,0 +1,238 @@
+{
+  "protocol": "Train only; rank challengers using mean validation late captures at fixed 15/20/25/30/35% budgets, AP tie-break. Historical audit period already inspected; no claims of independent generalization. No promotion unless validated and cross-section impact checked.",
+  "source": {
+    "name": "DataCo SMART Supply Chain (2019), version 5",
+    "url": "https://data.mendeley.com/datasets/8gx2fvg2k6/5",
+    "citation": "Constante, Fabian; Silva, Fernando; Pereira, Ant\u00f3nio (2019), Mendeley Data, V5, doi:10.17632/8gx2fvg2k6.5",
+    "license": "CC BY 4.0",
+    "data_type": "Published historical dataset; not live operational data",
+    "source_integrity": "Mirror SHA-256 994b3c8d24049cc46bf20e8161fedece9a9b95376cc0dc929921d76cf6b9bc0d; normalized CRLF matches official SHA-256 fa6d022ed437155e1a2f0378710602848703c8a7f203f7ff5d77805bf8480aa6",
+    "download_mirror": "https://github.com/Rabe3aa/DataCo-Supply-Chain/blob/master/DataCoSupplyChainDataset.csv"
+  },
+  "audit": {
+    "order_lines": 180519,
+    "distinct_orders": 65752,
+    "eligible_orders": 65752,
+    "excluded_orders": 0,
+    "source_label_disagreements": 1650
+  },
+  "budgets": [
+    15,
+    20,
+    25,
+    30,
+    35
+  ],
+  "validation_rule": {
+    "ap": 0.7805066235432367,
+    "brier": 0.1892424823828959,
+    "captures": {
+      "15": 1391,
+      "20": 1768,
+      "25": 2129,
+      "30": 2499,
+      "35": 2840
+    },
+    "mean_capture": 2125.4
+  },
+  "runs": [
+    {
+      "name": "Original gradient boosting",
+      "validation": {
+        "ap": 0.8309986769466038,
+        "brier": 0.18939796557832794,
+        "captures": {
+          "15": 1391,
+          "20": 1769,
+          "25": 2141,
+          "30": 2501,
+          "35": 2835
+        },
+        "mean_capture": 2127.4
+      },
+      "seconds": 0.028446570000141946
+    },
+    {
+      "name": "Histogram booster 7 leaves",
+      "validation": {
+        "ap": 0.8302538586805648,
+        "brier": 0.1891945913665377,
+        "captures": {
+          "15": 1391,
+          "20": 1762,
+          "25": 2136,
+          "30": 2497,
+          "35": 2842
+        },
+        "mean_capture": 2125.6
+      },
+      "seconds": 0.8757281030000286
+    },
+    {
+      "name": "Histogram booster 15 leaves",
+      "validation": {
+        "ap": 0.8319084116501957,
+        "brier": 0.18958589744373025,
+        "captures": {
+          "15": 1391,
+          "20": 1765,
+          "25": 2129,
+          "30": 2499,
+          "35": 2839
+        },
+        "mean_capture": 2124.6
+      },
+      "seconds": 0.8567156419999264
+    },
+    {
+      "name": "Histogram booster 31 leaves",
+      "validation": {
+        "ap": 0.8307439861688102,
+        "brier": 0.1900191183711432,
+        "captures": {
+          "15": 1391,
+          "20": 1759,
+          "25": 2123,
+          "30": 2497,
+          "35": 2839
+        },
+        "mean_capture": 2121.8
+      },
+      "seconds": 1.005148276
+    },
+    {
+      "name": "Regularized interaction logistic C=0.02",
+      "validation": {
+        "ap": 0.8321365820743496,
+        "brier": 0.18935609241805668,
+        "captures": {
+          "15": 1391,
+          "20": 1746,
+          "25": 2121,
+          "30": 2493,
+          "35": 2844
+        },
+        "mean_capture": 2119.0
+      },
+      "seconds": 1.585654181999871
+    },
+    {
+      "name": "Regularized interaction logistic C=0.1",
+      "validation": {
+        "ap": 0.8322952659797161,
+        "brier": 0.18939779612923757,
+        "captures": {
+          "15": 1391,
+          "20": 1751,
+          "25": 2120,
+          "30": 2496,
+          "35": 2844
+        },
+        "mean_capture": 2120.4
+      },
+      "seconds": 2.492696085000034
+    },
+    {
+      "name": "Regularized interaction logistic C=1",
+      "validation": {
+        "ap": 0.8322105325738789,
+        "brier": 0.18956020490210332,
+        "captures": {
+          "15": 1391,
+          "20": 1753,
+          "25": 2118,
+          "30": 2495,
+          "35": 2843
+        },
+        "mean_capture": 2120.0
+      },
+      "seconds": 2.2454519269999764
+    }
+  ],
+  "selected": "Original gradient boosting",
+  "audit_test": {
+    "challenger": {
+      "ap": 0.8372376874571228,
+      "brier": 0.18825959460329203,
+      "captures": {
+        "15": 2144,
+        "20": 2722,
+        "25": 3298,
+        "30": 3872,
+        "35": 4448
+      },
+      "mean_capture": 3296.8
+    },
+    "original": {
+      "ap": 0.8372376874571228,
+      "brier": 0.18825959460329203,
+      "captures": {
+        "15": 2144,
+        "20": 2722,
+        "25": 3298,
+        "30": 3872,
+        "35": 4448
+      },
+      "mean_capture": 3296.8
+    },
+    "rule": {
+      "ap": 0.7883707317276512,
+      "brier": 0.18782961022138292,
+      "captures": {
+        "15": 2144,
+        "20": 2726,
+        "25": 3298,
+        "30": 3872,
+        "35": 4444
+      },
+      "mean_capture": 3296.8
+    }
+  },
+  "slices": [
+    {
+      "dimension": "mode",
+      "name": "Same Day",
+      "n": 803,
+      "late_rate": 0.539227895392279,
+      "challenger_ap": 0.5644371879382987,
+      "original_ap": 0.5644371879382987,
+      "rule_ap": 0.539227895392279
+    },
+    {
+      "dimension": "mode",
+      "name": "Second Class",
+      "n": 2811,
+      "late_rate": 0.8032728566346496,
+      "challenger_ap": 0.8050270793221391,
+      "original_ap": 0.8050270793221391,
+      "rule_ap": 0.8032728566346496
+    },
+    {
+      "dimension": "mode",
+      "name": "Standard Class",
+      "n": 8497,
+      "late_rate": 0.39802283158761914,
+      "challenger_ap": 0.4050290949707802,
+      "original_ap": 0.4050290949707802,
+      "rule_ap": 0.39802283158761914
+    },
+    {
+      "dimension": "market",
+      "name": "Europe",
+      "n": 8675,
+      "late_rate": 0.5753314121037464,
+      "challenger_ap": 0.8362501707634084,
+      "original_ap": 0.8362501707634084,
+      "rule_ap": 0.7884751561535279
+    },
+    {
+      "dimension": "market",
+      "name": "Pacific Asia",
+      "n": 5620,
+      "late_rate": 0.5811387900355872,
+      "challenger_ap": 0.836239408748837,
+      "original_ap": 0.836239408748837,
+      "rule_ap": 0.7882407996347022
+    }
+  ]
+}

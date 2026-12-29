@@ -1,0 +1,3201 @@
+{
+  "source": {
+    "name": "DataCo SMART Supply Chain (2019), version 5",
+    "url": "https://data.mendeley.com/datasets/8gx2fvg2k6/5",
+    "citation": "Constante, Fabian; Silva, Fernando; Pereira, Ant\u00f3nio (2019), Mendeley Data, V5, doi:10.17632/8gx2fvg2k6.5",
+    "license": "CC BY 4.0",
+    "data_type": "Published historical dataset; not live operational data",
+    "source_integrity": "Mirror SHA-256 994b3c8d24049cc46bf20e8161fedece9a9b95376cc0dc929921d76cf6b9bc0d; normalized CRLF matches official SHA-256 fa6d022ed437155e1a2f0378710602848703c8a7f203f7ff5d77805bf8480aa6",
+    "download_mirror": "https://github.com/Rabe3aa/DataCo-Supply-Chain/blob/master/DataCoSupplyChainDataset.csv"
+  },
+  "audit": {
+    "order_lines": 180519,
+    "distinct_orders": 65752,
+    "eligible_orders": 65752,
+    "excluded_orders": 0,
+    "source_label_disagreements": 1650
+  },
+  "splits": [
+    {
+      "name": "Train",
+      "rows": 41420,
+      "start": "2015-01-01",
+      "end": "2016-12-25",
+      "late_rate": 0.5728392081120232
+    },
+    {
+      "name": "Validation",
+      "rows": 9274,
+      "start": "2017-01-02",
+      "end": "2017-06-12",
+      "late_rate": 0.5679318524908346
+    },
+    {
+      "name": "Test",
+      "rows": 14295,
+      "start": "2017-06-20",
+      "end": "2018-01-31",
+      "late_rate": 0.5776145505421476
+    }
+  ],
+  "features": [
+    "mode",
+    "market",
+    "region",
+    "scheduled_days",
+    "items",
+    "basket_value",
+    "weekday",
+    "month"
+  ],
+  "models": [
+    {
+      "name": "Logistic regression",
+      "threshold": 0.47,
+      "validation": {
+        "review_rate": 0.3458054776795342,
+        "top20_precision": 0.9487594390507011,
+        "top20_lift": 1.6705515545388652,
+        "accuracy": 0.6948458054776795,
+        "precision": 0.8799501091362644,
+        "recall": 0.535788874121891,
+        "f1": 0.6660372905357564,
+        "pr_auc": 0.8299358538498199,
+        "roc_auc": 0.7363266268082498,
+        "brier": 0.18937355825390467,
+        "log_loss": 0.5403827339684768,
+        "confusion": [
+          3622,
+          385,
+          2445,
+          2822
+        ]
+      },
+      "train_seconds": 0.3033718629999953,
+      "test": {
+        "review_rate": 0.3641832808674362,
+        "top20_precision": 0.9520811472542847,
+        "top20_lift": 1.648298413467361,
+        "accuracy": 0.6932493878978664,
+        "precision": 0.8718786016135228,
+        "recall": 0.5497153929998789,
+        "f1": 0.6742925053851296,
+        "pr_auc": 0.8399432616992286,
+        "roc_auc": 0.7487671636616715,
+        "brier": 0.18776421237441884,
+        "log_loss": 0.5365806076545195,
+        "confusion": [
+          5371,
+          667,
+          3718,
+          4539
+        ]
+      },
+      "p50_ms": 6.844858999997427,
+      "p95_ms": 11.779884700015941,
+      "batch_rows": 1000,
+      "batch_rows_per_sec": 117832.7597873491
+    },
+    {
+      "name": "Gradient boosting",
+      "threshold": 0.54,
+      "validation": {
+        "review_rate": 0.348177701099849,
+        "top20_precision": 0.9541531823085221,
+        "top20_lift": 1.6800487208523323,
+        "accuracy": 0.6944144921285313,
+        "precision": 0.8767420253948591,
+        "recall": 0.5374976267324852,
+        "f1": 0.6664312617702448,
+        "pr_auc": 0.8309986769466038,
+        "roc_auc": 0.7411092909413461,
+        "brier": 0.18939796557832794,
+        "log_loss": 0.5404415329166767,
+        "confusion": [
+          3609,
+          398,
+          2436,
+          2831
+        ]
+      },
+      "train_seconds": 2.864902720999993,
+      "test": {
+        "review_rate": 0.3504022385449458,
+        "top20_precision": 0.9520811472542847,
+        "top20_lift": 1.648298413467361,
+        "accuracy": 0.6948583420776495,
+        "precision": 0.8888001597125175,
+        "recall": 0.5391788785273102,
+        "f1": 0.6711895070104026,
+        "pr_auc": 0.8372376874571228,
+        "roc_auc": 0.7442954241240621,
+        "brier": 0.18825959460329203,
+        "log_loss": 0.5377221116204768,
+        "confusion": [
+          5481,
+          557,
+          3805,
+          4452
+        ]
+      },
+      "p50_ms": 10.717192000001319,
+      "p95_ms": 22.040219200005133,
+      "batch_rows": 1000,
+      "batch_rows_per_sec": 71124.2700494108
+    }
+  ],
+  "baseline": {
+    "name": "Historical prevalence",
+    "test": {
+      "review_rate": 1.0,
+      "top20_precision": 0.577824414130815,
+      "top20_lift": 1.000363328085261,
+      "accuracy": 0.5776145505421476,
+      "precision": 0.5776145505421476,
+      "recall": 1.0,
+      "f1": 0.7322632139056403,
+      "pr_auc": 0.5776145505421476,
+      "roc_auc": 0.5,
+      "brier": 0.2439987854394654,
+      "log_loss": 0.6810969277377025,
+      "confusion": [
+        0,
+        6038,
+        0,
+        8257
+      ]
+    }
+  },
+  "champion": "Gradient boosting",
+  "review_policy": "Select model by validation PR-AUC; choose F1-maximizing threshold subject to reviewing <=35% of validation orders. Test review rate may shift.",
+  "threshold": 0.54,
+  "importance": [
+    {
+      "feature": "mode",
+      "pr_auc_drop": 0.2505825564049768
+    },
+    {
+      "feature": "items",
+      "pr_auc_drop": 0.003281135154459417
+    },
+    {
+      "feature": "region",
+      "pr_auc_drop": 0.00048573578214583524
+    },
+    {
+      "feature": "month",
+      "pr_auc_drop": -7.324368850225582e-05
+    },
+    {
+      "feature": "basket_value",
+      "pr_auc_drop": -0.00016600409532293212
+    },
+    {
+      "feature": "market",
+      "pr_auc_drop": -0.00018417746316057304
+    },
+    {
+      "feature": "weekday",
+      "pr_auc_drop": -0.0008310849776217063
+    },
+    {
+      "feature": "scheduled_days",
+      "pr_auc_drop": -0.0010667056055418216
+    }
+  ],
+  "options": {
+    "mode": [
+      "First Class",
+      "Same Day",
+      "Second Class",
+      "Standard Class"
+    ],
+    "market": [
+      "Africa",
+      "Europe",
+      "LATAM",
+      "Pacific Asia",
+      "USCA"
+    ],
+    "region": [
+      "Canada",
+      "Caribbean",
+      "Central Africa",
+      "Central America",
+      "Central Asia",
+      "East Africa",
+      "East of USA",
+      "Eastern Asia",
+      "Eastern Europe",
+      "North Africa",
+      "Northern Europe",
+      "Oceania",
+      "South America",
+      "South Asia",
+      "South of  USA ",
+      "Southeast Asia",
+      "Southern Africa",
+      "Southern Europe",
+      "US Center ",
+      "West Africa",
+      "West Asia",
+      "West of USA ",
+      "Western Europe"
+    ]
+  },
+  "defaults": {
+    "mode": "Standard Class",
+    "market": "Pacific Asia",
+    "region": "Oceania",
+    "scheduled_days": 4.0,
+    "items": 6.0,
+    "basket_value": 559.880011565,
+    "weekday": 3.0,
+    "month": 7.0
+  },
+  "samples": [
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 11.28999996,
+      "weekday": 6,
+      "month": 10,
+      "actual_late": 0,
+      "risk": 0.407692064
+    },
+    {
+      "mode": "Second Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 2,
+      "items": 1,
+      "basket_value": 452.0400085,
+      "weekday": 3,
+      "month": 10,
+      "actual_late": 1,
+      "risk": 0.8413499567
+    },
+    {
+      "mode": "Second Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 2,
+      "items": 1,
+      "basket_value": 452.0400085,
+      "weekday": 1,
+      "month": 10,
+      "actual_late": 1,
+      "risk": 0.840870323
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "South Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 11.53999996,
+      "weekday": 5,
+      "month": 1,
+      "actual_late": 1,
+      "risk": 0.4038243014
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "Oceania",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 215.8200073,
+      "weekday": 1,
+      "month": 12,
+      "actual_late": 0,
+      "risk": 0.3845617724
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "Southeast Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 84.40000153,
+      "weekday": 6,
+      "month": 1,
+      "actual_late": 0,
+      "risk": 0.439951186
+    },
+    {
+      "mode": "Second Class",
+      "market": "Pacific Asia",
+      "region": "South Asia",
+      "scheduled_days": 2,
+      "items": 1,
+      "basket_value": 215.8200073,
+      "weekday": 4,
+      "month": 1,
+      "actual_late": 1,
+      "risk": 0.8031268141
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "Southeast Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 293.0400085,
+      "weekday": 2,
+      "month": 11,
+      "actual_late": 0,
+      "risk": 0.4201113101
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 1500.0,
+      "weekday": 5,
+      "month": 10,
+      "actual_late": 0,
+      "risk": 0.4142335383
+    },
+    {
+      "mode": "First Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 1,
+      "items": 1,
+      "basket_value": 199.9900055,
+      "weekday": 0,
+      "month": 7,
+      "actual_late": 1,
+      "risk": 0.9990445577
+    },
+    {
+      "mode": "Second Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 2,
+      "items": 1,
+      "basket_value": 99.98999786,
+      "weekday": 4,
+      "month": 8,
+      "actual_late": 1,
+      "risk": 0.7922349991
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Southern Europe",
+      "scheduled_days": 4,
+      "items": 5,
+      "basket_value": 249.8999977,
+      "weekday": 3,
+      "month": 9,
+      "actual_late": 1,
+      "risk": 0.4042799159
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "South Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 532.5800171,
+      "weekday": 4,
+      "month": 11,
+      "actual_late": 0,
+      "risk": 0.3998632875
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "South Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 39.75,
+      "weekday": 3,
+      "month": 1,
+      "actual_late": 1,
+      "risk": 0.4084634577
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 452.0400085,
+      "weekday": 2,
+      "month": 10,
+      "actual_late": 0,
+      "risk": 0.4631778358
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Southern Europe",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 59.08000183,
+      "weekday": 5,
+      "month": 10,
+      "actual_late": 1,
+      "risk": 0.4179154389
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 4,
+      "items": 3,
+      "basket_value": 299.96999358,
+      "weekday": 1,
+      "month": 7,
+      "actual_late": 1,
+      "risk": 0.3915060166
+    },
+    {
+      "mode": "Same Day",
+      "market": "Europe",
+      "region": "Southern Europe",
+      "scheduled_days": 0,
+      "items": 1,
+      "basket_value": 357.1000061,
+      "weekday": 4,
+      "month": 10,
+      "actual_late": 0,
+      "risk": 0.535212279
+    },
+    {
+      "mode": "Second Class",
+      "market": "Pacific Asia",
+      "region": "Oceania",
+      "scheduled_days": 2,
+      "items": 1,
+      "basket_value": 293.0400085,
+      "weekday": 6,
+      "month": 11,
+      "actual_late": 0,
+      "risk": 0.7749785663
+    },
+    {
+      "mode": "First Class",
+      "market": "Pacific Asia",
+      "region": "Eastern Asia",
+      "scheduled_days": 1,
+      "items": 1,
+      "basket_value": 532.5800171,
+      "weekday": 0,
+      "month": 11,
+      "actual_late": 1,
+      "risk": 0.9990445577
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "South Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 327.75,
+      "weekday": 4,
+      "month": 1,
+      "actual_late": 1,
+      "risk": 0.419197327
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 4,
+      "items": 6,
+      "basket_value": 629.9399948,
+      "weekday": 0,
+      "month": 8,
+      "actual_late": 1,
+      "risk": 0.4250450181
+    },
+    {
+      "mode": "First Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 1,
+      "items": 8,
+      "basket_value": 1199.9000359,
+      "weekday": 4,
+      "month": 8,
+      "actual_late": 1,
+      "risk": 0.9990445577
+    },
+    {
+      "mode": "First Class",
+      "market": "Pacific Asia",
+      "region": "Southeast Asia",
+      "scheduled_days": 1,
+      "items": 1,
+      "basket_value": 215.8200073,
+      "weekday": 3,
+      "month": 12,
+      "actual_late": 1,
+      "risk": 0.9990445577
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 461.480011,
+      "weekday": 0,
+      "month": 11,
+      "actual_late": 0,
+      "risk": 0.4457763712
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Northern Europe",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 452.0400085,
+      "weekday": 3,
+      "month": 10,
+      "actual_late": 0,
+      "risk": 0.3864457792
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Northern Europe",
+      "scheduled_days": 4,
+      "items": 3,
+      "basket_value": 749.94002154,
+      "weekday": 6,
+      "month": 9,
+      "actual_late": 1,
+      "risk": 0.3941323098
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "Oceania",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 210.8500061,
+      "weekday": 2,
+      "month": 11,
+      "actual_late": 0,
+      "risk": 0.4051696608
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 4,
+      "items": 7,
+      "basket_value": 529.90000916,
+      "weekday": 4,
+      "month": 8,
+      "actual_late": 0,
+      "risk": 0.4023954204
+    },
+    {
+      "mode": "Second Class",
+      "market": "Pacific Asia",
+      "region": "Oceania",
+      "scheduled_days": 2,
+      "items": 1,
+      "basket_value": 293.0400085,
+      "weekday": 1,
+      "month": 1,
+      "actual_late": 0,
+      "risk": 0.8079949833
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Northern Europe",
+      "scheduled_days": 4,
+      "items": 3,
+      "basket_value": 1199.940033,
+      "weekday": 0,
+      "month": 8,
+      "actual_late": 1,
+      "risk": 0.4129871322
+    },
+    {
+      "mode": "First Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 1,
+      "items": 13,
+      "basket_value": 1169.91000748,
+      "weekday": 4,
+      "month": 7,
+      "actual_late": 1,
+      "risk": 0.9990445577
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 4,
+      "items": 10,
+      "basket_value": 1049.9200249,
+      "weekday": 4,
+      "month": 7,
+      "actual_late": 0,
+      "risk": 0.3788254192
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "Southeast Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 39.75,
+      "weekday": 0,
+      "month": 1,
+      "actual_late": 0,
+      "risk": 0.4120394304
+    },
+    {
+      "mode": "Second Class",
+      "market": "Europe",
+      "region": "Southern Europe",
+      "scheduled_days": 2,
+      "items": 1,
+      "basket_value": 357.1000061,
+      "weekday": 2,
+      "month": 10,
+      "actual_late": 1,
+      "risk": 0.8208240455
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "Southeast Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 11.53999996,
+      "weekday": 2,
+      "month": 12,
+      "actual_late": 1,
+      "risk": 0.4390519277
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Northern Europe",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 31.07999992,
+      "weekday": 1,
+      "month": 10,
+      "actual_late": 1,
+      "risk": 0.3730211156
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "Southeast Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 39.75,
+      "weekday": 6,
+      "month": 1,
+      "actual_late": 0,
+      "risk": 0.4243731718
+    },
+    {
+      "mode": "Second Class",
+      "market": "Pacific Asia",
+      "region": "Eastern Asia",
+      "scheduled_days": 2,
+      "items": 1,
+      "basket_value": 357.1000061,
+      "weekday": 4,
+      "month": 12,
+      "actual_late": 1,
+      "risk": 0.825574411
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "South Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 327.75,
+      "weekday": 0,
+      "month": 12,
+      "actual_late": 1,
+      "risk": 0.3998632875
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 129.9900055,
+      "weekday": 2,
+      "month": 8,
+      "actual_late": 0,
+      "risk": 0.4153653321
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 199.9900055,
+      "weekday": 2,
+      "month": 6,
+      "actual_late": 1,
+      "risk": 0.4153653321
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 4,
+      "items": 17,
+      "basket_value": 1339.79998394,
+      "weekday": 4,
+      "month": 6,
+      "actual_late": 0,
+      "risk": 0.5014209966
+    },
+    {
+      "mode": "First Class",
+      "market": "Pacific Asia",
+      "region": "Southeast Asia",
+      "scheduled_days": 1,
+      "items": 1,
+      "basket_value": 327.75,
+      "weekday": 5,
+      "month": 1,
+      "actual_late": 1,
+      "risk": 0.9990445577
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "Eastern Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 532.5800171,
+      "weekday": 5,
+      "month": 11,
+      "actual_late": 0,
+      "risk": 0.4165149102
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Northern Europe",
+      "scheduled_days": 4,
+      "items": 5,
+      "basket_value": 499.980011,
+      "weekday": 0,
+      "month": 10,
+      "actual_late": 0,
+      "risk": 0.4041372368
+    },
+    {
+      "mode": "First Class",
+      "market": "Pacific Asia",
+      "region": "Oceania",
+      "scheduled_days": 1,
+      "items": 1,
+      "basket_value": 210.8500061,
+      "weekday": 3,
+      "month": 11,
+      "actual_late": 1,
+      "risk": 0.9990445577
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Southern Europe",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 357.1000061,
+      "weekday": 1,
+      "month": 10,
+      "actual_late": 0,
+      "risk": 0.4103238496
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "Oceania",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 215.8200073,
+      "weekday": 1,
+      "month": 12,
+      "actual_late": 0,
+      "risk": 0.3845617724
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "Eastern Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 532.5800171,
+      "weekday": 0,
+      "month": 1,
+      "actual_late": 1,
+      "risk": 0.419197327
+    },
+    {
+      "mode": "First Class",
+      "market": "Pacific Asia",
+      "region": "South Asia",
+      "scheduled_days": 1,
+      "items": 1,
+      "basket_value": 84.40000153,
+      "weekday": 6,
+      "month": 1,
+      "actual_late": 1,
+      "risk": 0.9990445577
+    },
+    {
+      "mode": "Second Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 2,
+      "items": 5,
+      "basket_value": 250.0,
+      "weekday": 4,
+      "month": 8,
+      "actual_late": 0,
+      "risk": 0.7859128915
+    },
+    {
+      "mode": "Same Day",
+      "market": "Pacific Asia",
+      "region": "Eastern Asia",
+      "scheduled_days": 0,
+      "items": 1,
+      "basket_value": 215.8200073,
+      "weekday": 3,
+      "month": 12,
+      "actual_late": 1,
+      "risk": 0.5176884071
+    },
+    {
+      "mode": "Second Class",
+      "market": "Pacific Asia",
+      "region": "Oceania",
+      "scheduled_days": 2,
+      "items": 1,
+      "basket_value": 293.0400085,
+      "weekday": 2,
+      "month": 1,
+      "actual_late": 0,
+      "risk": 0.8079949833
+    },
+    {
+      "mode": "First Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 1,
+      "items": 1,
+      "basket_value": 452.0400085,
+      "weekday": 1,
+      "month": 10,
+      "actual_late": 1,
+      "risk": 0.9990445577
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "Eastern Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 164.3800049,
+      "weekday": 4,
+      "month": 11,
+      "actual_late": 0,
+      "risk": 0.4241386549
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Southern Europe",
+      "scheduled_days": 4,
+      "items": 4,
+      "basket_value": 739.960022,
+      "weekday": 5,
+      "month": 7,
+      "actual_late": 0,
+      "risk": 0.402417677
+    },
+    {
+      "mode": "First Class",
+      "market": "Pacific Asia",
+      "region": "Southeast Asia",
+      "scheduled_days": 1,
+      "items": 1,
+      "basket_value": 84.40000153,
+      "weekday": 1,
+      "month": 1,
+      "actual_late": 1,
+      "risk": 0.9990445577
+    },
+    {
+      "mode": "Second Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 2,
+      "items": 3,
+      "basket_value": 299.96999358,
+      "weekday": 6,
+      "month": 9,
+      "actual_late": 1,
+      "risk": 0.7875113088
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 4,
+      "items": 6,
+      "basket_value": 1029.92003254,
+      "weekday": 2,
+      "month": 8,
+      "actual_late": 0,
+      "risk": 0.3303525814
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 4,
+      "items": 3,
+      "basket_value": 449.97000122,
+      "weekday": 3,
+      "month": 9,
+      "actual_late": 0,
+      "risk": 0.4092201783
+    },
+    {
+      "mode": "Same Day",
+      "market": "Pacific Asia",
+      "region": "Oceania",
+      "scheduled_days": 0,
+      "items": 1,
+      "basket_value": 11.28999996,
+      "weekday": 2,
+      "month": 12,
+      "actual_late": 0,
+      "risk": 0.4750772112
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Northern Europe",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 164.3800049,
+      "weekday": 3,
+      "month": 11,
+      "actual_late": 0,
+      "risk": 0.393890688
+    },
+    {
+      "mode": "Second Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 2,
+      "items": 9,
+      "basket_value": 1079.90001298,
+      "weekday": 3,
+      "month": 7,
+      "actual_late": 1,
+      "risk": 0.7368460398
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Northern Europe",
+      "scheduled_days": 4,
+      "items": 9,
+      "basket_value": 859.95001986,
+      "weekday": 3,
+      "month": 7,
+      "actual_late": 1,
+      "risk": 0.3942485151
+    },
+    {
+      "mode": "Second Class",
+      "market": "Pacific Asia",
+      "region": "Eastern Asia",
+      "scheduled_days": 2,
+      "items": 1,
+      "basket_value": 210.8500061,
+      "weekday": 2,
+      "month": 11,
+      "actual_late": 1,
+      "risk": 0.804887255
+    },
+    {
+      "mode": "First Class",
+      "market": "Pacific Asia",
+      "region": "Oceania",
+      "scheduled_days": 1,
+      "items": 1,
+      "basket_value": 164.3800049,
+      "weekday": 5,
+      "month": 11,
+      "actual_late": 1,
+      "risk": 0.9990445577
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "Oceania",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 293.0400085,
+      "weekday": 6,
+      "month": 11,
+      "actual_late": 0,
+      "risk": 0.4061409065
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "Oceania",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 39.75,
+      "weekday": 4,
+      "month": 1,
+      "actual_late": 0,
+      "risk": 0.4103458825
+    },
+    {
+      "mode": "Second Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 2,
+      "items": 4,
+      "basket_value": 629.9700165,
+      "weekday": 0,
+      "month": 9,
+      "actual_late": 1,
+      "risk": 0.8045010651
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "South Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 164.3800049,
+      "weekday": 5,
+      "month": 12,
+      "actual_late": 1,
+      "risk": 0.4241386549
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "Southeast Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 164.3800049,
+      "weekday": 5,
+      "month": 11,
+      "actual_late": 0,
+      "risk": 0.4347714181
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 4,
+      "items": 10,
+      "basket_value": 799.96001054,
+      "weekday": 0,
+      "month": 8,
+      "actual_late": 0,
+      "risk": 0.4098962253
+    },
+    {
+      "mode": "First Class",
+      "market": "Pacific Asia",
+      "region": "South Asia",
+      "scheduled_days": 1,
+      "items": 1,
+      "basket_value": 461.480011,
+      "weekday": 4,
+      "month": 12,
+      "actual_late": 1,
+      "risk": 0.9990445577
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 4,
+      "items": 5,
+      "basket_value": 539.94001772,
+      "weekday": 4,
+      "month": 9,
+      "actual_late": 0,
+      "risk": 0.4023954204
+    },
+    {
+      "mode": "Second Class",
+      "market": "Pacific Asia",
+      "region": "Southeast Asia",
+      "scheduled_days": 2,
+      "items": 1,
+      "basket_value": 293.0400085,
+      "weekday": 1,
+      "month": 1,
+      "actual_late": 1,
+      "risk": 0.8126960666
+    },
+    {
+      "mode": "Second Class",
+      "market": "Pacific Asia",
+      "region": "Southeast Asia",
+      "scheduled_days": 2,
+      "items": 1,
+      "basket_value": 215.8200073,
+      "weekday": 3,
+      "month": 12,
+      "actual_late": 1,
+      "risk": 0.8058099782
+    },
+    {
+      "mode": "Standard Class",
+      "market": "Pacific Asia",
+      "region": "Southeast Asia",
+      "scheduled_days": 4,
+      "items": 1,
+      "basket_value": 11.53999996,
+      "weekday": 1,
+      "month": 12,
+      "actual_late": 0,
+      "risk": 0.4390519277
+    },
+    {
+      "mode": "First Class",
+      "market": "Europe",
+      "region": "Southern Europe",
+      "scheduled_days": 1,
+      "items": 1,
+      "basket_value": 59.08000183,
+      "weekday": 5,
+      "month": 10,
+      "actual_late": 1,
+      "risk": 0.9990445577
+    },
+    {
+      "mode": "First Class",
+      "market": "Europe",
+      "region": "Western Europe",
+      "scheduled_days": 1,
+      "items": 1,
+      "basket_value": 31.07999992,
+      "weekday": 4,
+      "month": 10,
+      "actual_late": 1,
+      "risk": 0.9990445577
+    }
+  ],
+  "model_bytes": 55919,
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "",
+    "python": "3.12.16",
+    "peak_training_process_rss_mb": 223.46484375
+  },
+  "limitations": [
+    "Historical dataset from one source; not live logistics.",
+    "No customer identifiers, actual shipping time or post-order status in model features.",
+    "Model scores are not calibrated probabilities for new companies. Validate on local data before operational use.",
+    "Target: recorded shipping duration exceeds scheduled days; source risk flag not used as a feature or label."
+  ],
+  "learning_curve": [
+    {
+      "iteration": 1,
+      "validation_log_loss": 0.666330031487474,
+      "validation_pr_auc": 0.7815993164765707
+    },
+    {
+      "iteration": 5,
+      "validation_log_loss": 0.6171440685319723,
+      "validation_pr_auc": 0.8053250025076437
+    },
+    {
+      "iteration": 10,
+      "validation_log_loss": 0.5838630887390884,
+      "validation_pr_auc": 0.8123122386347335
+    },
+    {
+      "iteration": 15,
+      "validation_log_loss": 0.565982660398831,
+      "validation_pr_auc": 0.8168466904596144
+    },
+    {
+      "iteration": 20,
+      "validation_log_loss": 0.5560227494097276,
+      "validation_pr_auc": 0.8199525776547496
+    },
+    {
+      "iteration": 25,
+      "validation_log_loss": 0.5501397186147469,
+      "validation_pr_auc": 0.825363267140508
+    },
+    {
+      "iteration": 30,
+      "validation_log_loss": 0.5466008130685166,
+      "validation_pr_auc": 0.8284323236299762
+    },
+    {
+      "iteration": 35,
+      "validation_log_loss": 0.5443698564927391,
+      "validation_pr_auc": 0.8293659830664325
+    },
+    {
+      "iteration": 40,
+      "validation_log_loss": 0.5428881272067164,
+      "validation_pr_auc": 0.829957076472287
+    },
+    {
+      "iteration": 45,
+      "validation_log_loss": 0.5419668695310197,
+      "validation_pr_auc": 0.8302535764516784
+    },
+    {
+      "iteration": 50,
+      "validation_log_loss": 0.5413489082857819,
+      "validation_pr_auc": 0.8307606297350354
+    },
+    {
+      "iteration": 55,
+      "validation_log_loss": 0.5409484378022203,
+      "validation_pr_auc": 0.8312858123057305
+    },
+    {
+      "iteration": 60,
+      "validation_log_loss": 0.5407116555415126,
+      "validation_pr_auc": 0.8313713037883479
+    },
+    {
+      "iteration": 65,
+      "validation_log_loss": 0.5406556553716932,
+      "validation_pr_auc": 0.831030059732334
+    },
+    {
+      "iteration": 70,
+      "validation_log_loss": 0.5405137622492173,
+      "validation_pr_auc": 0.8311066358580248
+    },
+    {
+      "iteration": 75,
+      "validation_log_loss": 0.5404339233809639,
+      "validation_pr_auc": 0.831057485803374
+    },
+    {
+      "iteration": 76,
+      "validation_log_loss": 0.5404415329166767,
+      "validation_pr_auc": 0.8309986769466038
+    }
+  ],
+  "operations": {
+    "capacity_curve": [
+      {
+        "capacity": 5,
+        "orders": 714,
+        "model": {
+          "precision": 1.0,
+          "recall": 0.08647208429211578,
+          "late_caught": 714,
+          "late_missed": 7543
+        },
+        "shipping_mode_only": {
+          "precision": 1.0,
+          "recall": 0.08647208429211578,
+          "late_caught": 714,
+          "late_missed": 7543
+        },
+        "random_expected": {
+          "precision": 0.5776145505421476,
+          "recall": 0.04994753410283316,
+          "late_caught": 412.4167890870934
+        }
+      },
+      {
+        "capacity": 10,
+        "orders": 1429,
+        "model": {
+          "precision": 1.0,
+          "recall": 0.17306527794598522,
+          "late_caught": 1429,
+          "late_missed": 6828
+        },
+        "shipping_mode_only": {
+          "precision": 1.0,
+          "recall": 0.17306527794598522,
+          "late_caught": 1429,
+          "late_missed": 6828
+        },
+        "random_expected": {
+          "precision": 0.5776145505421476,
+          "recall": 0.0999650227352221,
+          "late_caught": 825.411192724729
+        }
+      },
+      {
+        "capacity": 15,
+        "orders": 2144,
+        "model": {
+          "precision": 1.0,
+          "recall": 0.25965847159985467,
+          "late_caught": 2144,
+          "late_missed": 6113
+        },
+        "shipping_mode_only": {
+          "precision": 1.0,
+          "recall": 0.25965847159985467,
+          "late_caught": 2144,
+          "late_missed": 6113
+        },
+        "random_expected": {
+          "precision": 0.5776145505421476,
+          "recall": 0.14998251136761107,
+          "late_caught": 1238.4055963623646
+        }
+      },
+      {
+        "capacity": 20,
+        "orders": 2859,
+        "model": {
+          "precision": 0.9520811472542847,
+          "recall": 0.3296596826934722,
+          "late_caught": 2722,
+          "late_missed": 5535
+        },
+        "shipping_mode_only": {
+          "precision": 0.9534802378454005,
+          "recall": 0.3301441201404869,
+          "late_caught": 2726,
+          "late_missed": 5531
+        },
+        "random_expected": {
+          "precision": 0.5776145505421476,
+          "recall": 0.2,
+          "late_caught": 1651.4
+        }
+      },
+      {
+        "capacity": 25,
+        "orders": 3573,
+        "model": {
+          "precision": 0.9230338650993563,
+          "recall": 0.3994186750635824,
+          "late_caught": 3298,
+          "late_missed": 4959
+        },
+        "shipping_mode_only": {
+          "precision": 0.9230338650993563,
+          "recall": 0.3994186750635824,
+          "late_caught": 3298,
+          "late_missed": 4959
+        },
+        "random_expected": {
+          "precision": 0.5776145505421476,
+          "recall": 0.24994753410283316,
+          "late_caught": 2063.816789087093
+        }
+      },
+      {
+        "capacity": 30,
+        "orders": 4288,
+        "model": {
+          "precision": 0.9029850746268657,
+          "recall": 0.4689354487101853,
+          "late_caught": 3872,
+          "late_missed": 4385
+        },
+        "shipping_mode_only": {
+          "precision": 0.9029850746268657,
+          "recall": 0.4689354487101853,
+          "late_caught": 3872,
+          "late_missed": 4385
+        },
+        "random_expected": {
+          "precision": 0.5776145505421476,
+          "recall": 0.29996502273522213,
+          "late_caught": 2476.811192724729
+        }
+      },
+      {
+        "capacity": 35,
+        "orders": 5003,
+        "model": {
+          "precision": 0.8890665600639617,
+          "recall": 0.5386944410802955,
+          "late_caught": 4448,
+          "late_missed": 3809
+        },
+        "shipping_mode_only": {
+          "precision": 0.8882670397761343,
+          "recall": 0.5382100036332809,
+          "late_caught": 4444,
+          "late_missed": 3813
+        },
+        "random_expected": {
+          "precision": 0.5776145505421476,
+          "recall": 0.34998251136761105,
+          "late_caught": 2889.8055963623647
+        }
+      },
+      {
+        "capacity": 40,
+        "orders": 5718,
+        "model": {
+          "precision": 0.8405036726128017,
+          "recall": 0.582051592588107,
+          "late_caught": 4806,
+          "late_missed": 3451
+        },
+        "shipping_mode_only": {
+          "precision": 0.8461000349772648,
+          "recall": 0.5859270921642243,
+          "late_caught": 4838,
+          "late_missed": 3419
+        },
+        "random_expected": {
+          "precision": 0.5776145505421476,
+          "recall": 0.4,
+          "late_caught": 3302.8
+        }
+      },
+      {
+        "capacity": 50,
+        "orders": 7147,
+        "model": {
+          "precision": 0.7534629914649503,
+          "recall": 0.6521739130434783,
+          "late_caught": 5385,
+          "late_missed": 2872
+        },
+        "shipping_mode_only": {
+          "precision": 0.7568210437945991,
+          "recall": 0.6550805377255662,
+          "late_caught": 5409,
+          "late_missed": 2848
+        },
+        "random_expected": {
+          "precision": 0.5776145505421476,
+          "recall": 0.4999650227352221,
+          "late_caught": 4128.211192724729
+        }
+      },
+      {
+        "capacity": 60,
+        "orders": 8577,
+        "model": {
+          "precision": 0.6973300687886207,
+          "recall": 0.7243550926486617,
+          "late_caught": 5981,
+          "late_missed": 2276
+        },
+        "shipping_mode_only": {
+          "precision": 0.6966305234930629,
+          "recall": 0.7236284364781398,
+          "late_caught": 5975,
+          "late_missed": 2282
+        },
+        "random_expected": {
+          "precision": 0.5776145505421476,
+          "recall": 0.6,
+          "late_caught": 4954.2
+        }
+      },
+      {
+        "capacity": 75,
+        "orders": 10721,
+        "model": {
+          "precision": 0.637440537263315,
+          "recall": 0.8276613782245368,
+          "late_caught": 6834,
+          "late_missed": 1423
+        },
+        "shipping_mode_only": {
+          "precision": 0.6351086652364518,
+          "recall": 0.8246336441806952,
+          "late_caught": 6809,
+          "late_missed": 1448
+        },
+        "random_expected": {
+          "precision": 0.5776145505421476,
+          "recall": 0.7499825113676111,
+          "late_caught": 6192.605596362365
+        }
+      },
+      {
+        "capacity": 90,
+        "orders": 12865,
+        "model": {
+          "precision": 0.5979790128254955,
+          "recall": 0.9316943199709338,
+          "late_caught": 7693,
+          "late_missed": 564
+        },
+        "shipping_mode_only": {
+          "precision": 0.5963466770307034,
+          "recall": 0.9291510233741068,
+          "late_caught": 7672,
+          "late_missed": 585
+        },
+        "random_expected": {
+          "precision": 0.5776145505421476,
+          "recall": 0.899965022735222,
+          "late_caught": 7431.011192724729
+        }
+      },
+      {
+        "capacity": 100,
+        "orders": 14295,
+        "model": {
+          "precision": 0.5776145505421476,
+          "recall": 1.0,
+          "late_caught": 8257,
+          "late_missed": 0
+        },
+        "shipping_mode_only": {
+          "precision": 0.5776145505421476,
+          "recall": 1.0,
+          "late_caught": 8257,
+          "late_missed": 0
+        },
+        "random_expected": {
+          "precision": 0.5776145505421476,
+          "recall": 1.0,
+          "late_caught": 8257.0
+        }
+      }
+    ],
+    "calibration": [
+      {
+        "low": 0.3,
+        "high": 0.4,
+        "count": 2376,
+        "mean_score": 0.3857895222746159,
+        "observed_late": 0.39057239057239057
+      },
+      {
+        "low": 0.4,
+        "high": 0.5,
+        "count": 6795,
+        "mean_score": 0.423507716797209,
+        "observed_late": 0.4142752023546726
+      },
+      {
+        "low": 0.5,
+        "high": 0.6,
+        "count": 129,
+        "mean_score": 0.5169647618991992,
+        "observed_late": 0.5581395348837209
+      },
+      {
+        "low": 0.6,
+        "high": 0.7,
+        "count": 3,
+        "mean_score": 0.694316133596813,
+        "observed_late": 0.6666666666666666
+      },
+      {
+        "low": 0.7,
+        "high": 0.8,
+        "count": 1040,
+        "mean_score": 0.7863708017703942,
+        "observed_late": 0.8048076923076923
+      },
+      {
+        "low": 0.8,
+        "high": 0.9,
+        "count": 1768,
+        "mean_score": 0.8169992353028206,
+        "observed_late": 0.8026018099547512
+      },
+      {
+        "low": 0.9,
+        "high": 1.0,
+        "count": 2184,
+        "mean_score": 0.9990445577102529,
+        "observed_late": 1.0
+      }
+    ],
+    "mode_only": {
+      "pr_auc": 0.7883707317276512,
+      "roc_auc": 0.7449654669832975,
+      "brier": 0.18782961022138292,
+      "training_rates": {
+        "First Class": 1.0,
+        "Same Day": 0.4575892857142857,
+        "Second Class": 0.7998264749628161,
+        "Standard Class": 0.3998384817282455
+      }
+    },
+    "data_integrity": {
+      "valid_market_region": {
+        "Africa": [
+          "Central Africa",
+          "East Africa",
+          "North Africa",
+          "Southern Africa",
+          "West Africa"
+        ],
+        "Europe": [
+          "Eastern Europe",
+          "Northern Europe",
+          "Southern Europe",
+          "Western Europe"
+        ],
+        "LATAM": [
+          "Caribbean",
+          "Central America",
+          "South America"
+        ],
+        "Pacific Asia": [
+          "Central Asia",
+          "Eastern Asia",
+          "Oceania",
+          "South Asia",
+          "Southeast Asia",
+          "West Asia"
+        ],
+        "USCA": [
+          "Canada",
+          "East of USA",
+          "South of  USA ",
+          "US Center ",
+          "West of USA "
+        ]
+      },
+      "eligible_orders": 65752,
+      "each_order_once": true
+    },
+    "test_late": 8257,
+    "test_orders": 14295,
+    "review_budget_note": "Rank scores and select exactly floor(capacity \u00d7 batch size). More risk does not imply causality or guaranteed savings.",
+    "local_benchmark": {
+      "p50_ms": 1.2985210196347907,
+      "p95_ms": 2.940940215194132,
+      "batch_rows": 1000,
+      "batch_rows_per_sec": 384278.21811685344
+    },
+    "local_platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "decision_engine": {
+    "policy": [
+      {
+        "capacity_percent": 0,
+        "method": "rule",
+        "validation_model_late": 0,
+        "validation_rule_late": 0,
+        "validation_required_margin": 2,
+        "test_reviewed": 0,
+        "test_model_late": 0,
+        "test_rule_late": 0,
+        "test_adaptive_late": 0,
+        "test_adaptive_precision": 0,
+        "test_adaptive_recall": 0.0
+      },
+      {
+        "capacity_percent": 1,
+        "method": "rule",
+        "validation_model_late": 92,
+        "validation_rule_late": 92,
+        "validation_required_margin": 2,
+        "test_reviewed": 142,
+        "test_model_late": 142,
+        "test_rule_late": 142,
+        "test_adaptive_late": 142,
+        "test_adaptive_precision": 1.0,
+        "test_adaptive_recall": 0.017197529369020224
+      },
+      {
+        "capacity_percent": 2,
+        "method": "rule",
+        "validation_model_late": 185,
+        "validation_rule_late": 185,
+        "validation_required_margin": 2,
+        "test_reviewed": 285,
+        "test_model_late": 285,
+        "test_rule_late": 285,
+        "test_adaptive_late": 285,
+        "test_adaptive_precision": 1.0,
+        "test_adaptive_recall": 0.03451616809979412
+      },
+      {
+        "capacity_percent": 3,
+        "method": "rule",
+        "validation_model_late": 278,
+        "validation_rule_late": 278,
+        "validation_required_margin": 2,
+        "test_reviewed": 428,
+        "test_model_late": 428,
+        "test_rule_late": 428,
+        "test_adaptive_late": 428,
+        "test_adaptive_precision": 1.0,
+        "test_adaptive_recall": 0.051834806830568
+      },
+      {
+        "capacity_percent": 4,
+        "method": "rule",
+        "validation_model_late": 370,
+        "validation_rule_late": 370,
+        "validation_required_margin": 2,
+        "test_reviewed": 571,
+        "test_model_late": 571,
+        "test_rule_late": 571,
+        "test_adaptive_late": 571,
+        "test_adaptive_precision": 1.0,
+        "test_adaptive_recall": 0.0691534455613419
+      },
+      {
+        "capacity_percent": 5,
+        "method": "rule",
+        "validation_model_late": 463,
+        "validation_rule_late": 463,
+        "validation_required_margin": 3,
+        "test_reviewed": 714,
+        "test_model_late": 714,
+        "test_rule_late": 714,
+        "test_adaptive_late": 714,
+        "test_adaptive_precision": 1.0,
+        "test_adaptive_recall": 0.08647208429211578
+      },
+      {
+        "capacity_percent": 6,
+        "method": "rule",
+        "validation_model_late": 556,
+        "validation_rule_late": 556,
+        "validation_required_margin": 3,
+        "test_reviewed": 857,
+        "test_model_late": 857,
+        "test_rule_late": 857,
+        "test_adaptive_late": 857,
+        "test_adaptive_precision": 1.0,
+        "test_adaptive_recall": 0.10379072302288966
+      },
+      {
+        "capacity_percent": 7,
+        "method": "rule",
+        "validation_model_late": 649,
+        "validation_rule_late": 649,
+        "validation_required_margin": 4,
+        "test_reviewed": 1000,
+        "test_model_late": 1000,
+        "test_rule_late": 1000,
+        "test_adaptive_late": 1000,
+        "test_adaptive_precision": 1.0,
+        "test_adaptive_recall": 0.12110936175366356
+      },
+      {
+        "capacity_percent": 8,
+        "method": "rule",
+        "validation_model_late": 741,
+        "validation_rule_late": 741,
+        "validation_required_margin": 4,
+        "test_reviewed": 1143,
+        "test_model_late": 1143,
+        "test_rule_late": 1143,
+        "test_adaptive_late": 1143,
+        "test_adaptive_precision": 1.0,
+        "test_adaptive_recall": 0.13842800048443746
+      },
+      {
+        "capacity_percent": 9,
+        "method": "rule",
+        "validation_model_late": 834,
+        "validation_rule_late": 834,
+        "validation_required_margin": 5,
+        "test_reviewed": 1286,
+        "test_model_late": 1286,
+        "test_rule_late": 1286,
+        "test_adaptive_late": 1286,
+        "test_adaptive_precision": 1.0,
+        "test_adaptive_recall": 0.15574663921521134
+      },
+      {
+        "capacity_percent": 10,
+        "method": "rule",
+        "validation_model_late": 927,
+        "validation_rule_late": 927,
+        "validation_required_margin": 5,
+        "test_reviewed": 1429,
+        "test_model_late": 1429,
+        "test_rule_late": 1429,
+        "test_adaptive_late": 1429,
+        "test_adaptive_precision": 1.0,
+        "test_adaptive_recall": 0.17306527794598522
+      },
+      {
+        "capacity_percent": 11,
+        "method": "rule",
+        "validation_model_late": 1020,
+        "validation_rule_late": 1020,
+        "validation_required_margin": 6,
+        "test_reviewed": 1572,
+        "test_model_late": 1572,
+        "test_rule_late": 1572,
+        "test_adaptive_late": 1572,
+        "test_adaptive_precision": 1.0,
+        "test_adaptive_recall": 0.1903839166767591
+      },
+      {
+        "capacity_percent": 12,
+        "method": "rule",
+        "validation_model_late": 1112,
+        "validation_rule_late": 1112,
+        "validation_required_margin": 6,
+        "test_reviewed": 1715,
+        "test_model_late": 1715,
+        "test_rule_late": 1715,
+        "test_adaptive_late": 1715,
+        "test_adaptive_precision": 1.0,
+        "test_adaptive_recall": 0.207702555407533
+      },
+      {
+        "capacity_percent": 13,
+        "method": "rule",
+        "validation_model_late": 1205,
+        "validation_rule_late": 1205,
+        "validation_required_margin": 7,
+        "test_reviewed": 1858,
+        "test_model_late": 1858,
+        "test_rule_late": 1858,
+        "test_adaptive_late": 1858,
+        "test_adaptive_precision": 1.0,
+        "test_adaptive_recall": 0.2250211941383069
+      },
+      {
+        "capacity_percent": 14,
+        "method": "rule",
+        "validation_model_late": 1298,
+        "validation_rule_late": 1298,
+        "validation_required_margin": 7,
+        "test_reviewed": 2001,
+        "test_model_late": 2001,
+        "test_rule_late": 2001,
+        "test_adaptive_late": 2001,
+        "test_adaptive_precision": 1.0,
+        "test_adaptive_recall": 0.24233983286908078
+      },
+      {
+        "capacity_percent": 15,
+        "method": "rule",
+        "validation_model_late": 1391,
+        "validation_rule_late": 1391,
+        "validation_required_margin": 7,
+        "test_reviewed": 2144,
+        "test_model_late": 2144,
+        "test_rule_late": 2144,
+        "test_adaptive_late": 2144,
+        "test_adaptive_precision": 1.0,
+        "test_adaptive_recall": 0.25965847159985467
+      },
+      {
+        "capacity_percent": 16,
+        "method": "rule",
+        "validation_model_late": 1474,
+        "validation_rule_late": 1469,
+        "validation_required_margin": 8,
+        "test_reviewed": 2287,
+        "test_model_late": 2268,
+        "test_rule_late": 2260,
+        "test_adaptive_late": 2260,
+        "test_adaptive_precision": 0.9881941407958024,
+        "test_adaptive_recall": 0.2737071575632796
+      },
+      {
+        "capacity_percent": 17,
+        "method": "rule",
+        "validation_model_late": 1545,
+        "validation_rule_late": 1543,
+        "validation_required_margin": 8,
+        "test_reviewed": 2430,
+        "test_model_late": 2387,
+        "test_rule_late": 2383,
+        "test_adaptive_late": 2383,
+        "test_adaptive_precision": 0.9806584362139917,
+        "test_adaptive_recall": 0.28860360905898025
+      },
+      {
+        "capacity_percent": 18,
+        "method": "rule",
+        "validation_model_late": 1620,
+        "validation_rule_late": 1619,
+        "validation_required_margin": 9,
+        "test_reviewed": 2573,
+        "test_model_late": 2500,
+        "test_rule_late": 2499,
+        "test_adaptive_late": 2499,
+        "test_adaptive_precision": 0.9712397979012826,
+        "test_adaptive_recall": 0.3026522950224052
+      },
+      {
+        "capacity_percent": 19,
+        "method": "rule",
+        "validation_model_late": 1695,
+        "validation_rule_late": 1694,
+        "validation_required_margin": 9,
+        "test_reviewed": 2716,
+        "test_model_late": 2611,
+        "test_rule_late": 2611,
+        "test_adaptive_late": 2611,
+        "test_adaptive_precision": 0.961340206185567,
+        "test_adaptive_recall": 0.31621654353881556
+      },
+      {
+        "capacity_percent": 20,
+        "method": "rule",
+        "validation_model_late": 1769,
+        "validation_rule_late": 1768,
+        "validation_required_margin": 10,
+        "test_reviewed": 2859,
+        "test_model_late": 2722,
+        "test_rule_late": 2726,
+        "test_adaptive_late": 2726,
+        "test_adaptive_precision": 0.9534802378454005,
+        "test_adaptive_recall": 0.3301441201404869
+      },
+      {
+        "capacity_percent": 21,
+        "method": "rule",
+        "validation_model_late": 1844,
+        "validation_rule_late": 1838,
+        "validation_required_margin": 10,
+        "test_reviewed": 3001,
+        "test_model_late": 2842,
+        "test_rule_late": 2839,
+        "test_adaptive_late": 2839,
+        "test_adaptive_precision": 0.9460179940019994,
+        "test_adaptive_recall": 0.3438294780186508
+      },
+      {
+        "capacity_percent": 22,
+        "method": "model",
+        "validation_model_late": 1922,
+        "validation_rule_late": 1909,
+        "validation_required_margin": 11,
+        "test_reviewed": 3144,
+        "test_model_late": 2950,
+        "test_rule_late": 2954,
+        "test_adaptive_late": 2950,
+        "test_adaptive_precision": 0.938295165394402,
+        "test_adaptive_recall": 0.3572726171733075
+      },
+      {
+        "capacity_percent": 23,
+        "method": "rule",
+        "validation_model_late": 1995,
+        "validation_rule_late": 1986,
+        "validation_required_margin": 11,
+        "test_reviewed": 3287,
+        "test_model_late": 3072,
+        "test_rule_late": 3071,
+        "test_adaptive_late": 3071,
+        "test_adaptive_precision": 0.9342865835108001,
+        "test_adaptive_recall": 0.3719268499455008
+      },
+      {
+        "capacity_percent": 24,
+        "method": "rule",
+        "validation_model_late": 2070,
+        "validation_rule_late": 2059,
+        "validation_required_margin": 12,
+        "test_reviewed": 3430,
+        "test_model_late": 3185,
+        "test_rule_late": 3179,
+        "test_adaptive_late": 3179,
+        "test_adaptive_precision": 0.9268221574344023,
+        "test_adaptive_recall": 0.38500666101489645
+      },
+      {
+        "capacity_percent": 25,
+        "method": "model",
+        "validation_model_late": 2141,
+        "validation_rule_late": 2129,
+        "validation_required_margin": 12,
+        "test_reviewed": 3573,
+        "test_model_late": 3298,
+        "test_rule_late": 3298,
+        "test_adaptive_late": 3298,
+        "test_adaptive_precision": 0.9230338650993563,
+        "test_adaptive_recall": 0.3994186750635824
+      },
+      {
+        "capacity_percent": 26,
+        "method": "rule",
+        "validation_model_late": 2206,
+        "validation_rule_late": 2204,
+        "validation_required_margin": 13,
+        "test_reviewed": 3716,
+        "test_model_late": 3411,
+        "test_rule_late": 3413,
+        "test_adaptive_late": 3413,
+        "test_adaptive_precision": 0.9184607104413348,
+        "test_adaptive_recall": 0.41334625166525374
+      },
+      {
+        "capacity_percent": 27,
+        "method": "rule",
+        "validation_model_late": 2281,
+        "validation_rule_late": 2277,
+        "validation_required_margin": 13,
+        "test_reviewed": 3859,
+        "test_model_late": 3533,
+        "test_rule_late": 3531,
+        "test_adaptive_late": 3531,
+        "test_adaptive_precision": 0.915003887017362,
+        "test_adaptive_recall": 0.427637156352186
+      },
+      {
+        "capacity_percent": 28,
+        "method": "rule",
+        "validation_model_late": 2353,
+        "validation_rule_late": 2349,
+        "validation_required_margin": 13,
+        "test_reviewed": 4002,
+        "test_model_late": 3644,
+        "test_rule_late": 3645,
+        "test_adaptive_late": 3645,
+        "test_adaptive_precision": 0.9107946026986506,
+        "test_adaptive_recall": 0.44144362359210365
+      },
+      {
+        "capacity_percent": 29,
+        "method": "rule",
+        "validation_model_late": 2425,
+        "validation_rule_late": 2425,
+        "validation_required_margin": 14,
+        "test_reviewed": 4145,
+        "test_model_late": 3754,
+        "test_rule_late": 3759,
+        "test_adaptive_late": 3759,
+        "test_adaptive_precision": 0.906875753920386,
+        "test_adaptive_recall": 0.45525009083202134
+      },
+      {
+        "capacity_percent": 30,
+        "method": "rule",
+        "validation_model_late": 2501,
+        "validation_rule_late": 2499,
+        "validation_required_margin": 14,
+        "test_reviewed": 4288,
+        "test_model_late": 3872,
+        "test_rule_late": 3872,
+        "test_adaptive_late": 3872,
+        "test_adaptive_precision": 0.9029850746268657,
+        "test_adaptive_recall": 0.4689354487101853
+      },
+      {
+        "capacity_percent": 31,
+        "method": "rule",
+        "validation_model_late": 2574,
+        "validation_rule_late": 2572,
+        "validation_required_margin": 15,
+        "test_reviewed": 4431,
+        "test_model_late": 3982,
+        "test_rule_late": 3986,
+        "test_adaptive_late": 3986,
+        "test_adaptive_precision": 0.8995712028887385,
+        "test_adaptive_recall": 0.48274191595010296
+      },
+      {
+        "capacity_percent": 32,
+        "method": "rule",
+        "validation_model_late": 2647,
+        "validation_rule_late": 2642,
+        "validation_required_margin": 15,
+        "test_reviewed": 4574,
+        "test_model_late": 4099,
+        "test_rule_late": 4102,
+        "test_adaptive_late": 4102,
+        "test_adaptive_precision": 0.8968080454744206,
+        "test_adaptive_recall": 0.4967906019135279
+      },
+      {
+        "capacity_percent": 33,
+        "method": "rule",
+        "validation_model_late": 2718,
+        "validation_rule_late": 2713,
+        "validation_required_margin": 16,
+        "test_reviewed": 4717,
+        "test_model_late": 4209,
+        "test_rule_late": 4223,
+        "test_adaptive_late": 4223,
+        "test_adaptive_precision": 0.8952724189103244,
+        "test_adaptive_recall": 0.5114448346857212
+      },
+      {
+        "capacity_percent": 34,
+        "method": "rule",
+        "validation_model_late": 2786,
+        "validation_rule_late": 2784,
+        "validation_required_margin": 16,
+        "test_reviewed": 4860,
+        "test_model_late": 4334,
+        "test_rule_late": 4336,
+        "test_adaptive_late": 4336,
+        "test_adaptive_precision": 0.8921810699588477,
+        "test_adaptive_recall": 0.5251301925638852
+      },
+      {
+        "capacity_percent": 35,
+        "method": "rule",
+        "validation_model_late": 2835,
+        "validation_rule_late": 2840,
+        "validation_required_margin": 17,
+        "test_reviewed": 5003,
+        "test_model_late": 4448,
+        "test_rule_late": 4444,
+        "test_adaptive_late": 4444,
+        "test_adaptive_precision": 0.8882670397761343,
+        "test_adaptive_recall": 0.5382100036332809
+      },
+      {
+        "capacity_percent": 36,
+        "method": "rule",
+        "validation_model_late": 2885,
+        "validation_rule_late": 2891,
+        "validation_required_margin": 17,
+        "test_reviewed": 5146,
+        "test_model_late": 4527,
+        "test_rule_late": 4530,
+        "test_adaptive_late": 4530,
+        "test_adaptive_precision": 0.8802953750485815,
+        "test_adaptive_recall": 0.5486254087440959
+      },
+      {
+        "capacity_percent": 37,
+        "method": "rule",
+        "validation_model_late": 2927,
+        "validation_rule_late": 2939,
+        "validation_required_margin": 18,
+        "test_reviewed": 5289,
+        "test_model_late": 4602,
+        "test_rule_late": 4599,
+        "test_adaptive_late": 4599,
+        "test_adaptive_precision": 0.869540555870675,
+        "test_adaptive_recall": 0.5569819547050987
+      },
+      {
+        "capacity_percent": 38,
+        "method": "rule",
+        "validation_model_late": 2974,
+        "validation_rule_late": 2995,
+        "validation_required_margin": 18,
+        "test_reviewed": 5432,
+        "test_model_late": 4669,
+        "test_rule_late": 4678,
+        "test_adaptive_late": 4678,
+        "test_adaptive_precision": 0.8611929307805597,
+        "test_adaptive_recall": 0.5665495942836382
+      },
+      {
+        "capacity_percent": 39,
+        "method": "rule",
+        "validation_model_late": 3028,
+        "validation_rule_late": 3033,
+        "validation_required_margin": 19,
+        "test_reviewed": 5575,
+        "test_model_late": 4737,
+        "test_rule_late": 4756,
+        "test_adaptive_late": 4756,
+        "test_adaptive_precision": 0.8530941704035875,
+        "test_adaptive_recall": 0.5759961245004239
+      },
+      {
+        "capacity_percent": 40,
+        "method": "rule",
+        "validation_model_late": 3075,
+        "validation_rule_late": 3078,
+        "validation_required_margin": 19,
+        "test_reviewed": 5718,
+        "test_model_late": 4806,
+        "test_rule_late": 4838,
+        "test_adaptive_late": 4838,
+        "test_adaptive_precision": 0.8461000349772648,
+        "test_adaptive_recall": 0.5859270921642243
+      },
+      {
+        "capacity_percent": 41,
+        "method": "rule",
+        "validation_model_late": 3108,
+        "validation_rule_late": 3120,
+        "validation_required_margin": 20,
+        "test_reviewed": 5860,
+        "test_model_late": 4862,
+        "test_rule_late": 4902,
+        "test_adaptive_late": 4902,
+        "test_adaptive_precision": 0.836518771331058,
+        "test_adaptive_recall": 0.5936780913164588
+      },
+      {
+        "capacity_percent": 42,
+        "method": "rule",
+        "validation_model_late": 3141,
+        "validation_rule_late": 3149,
+        "validation_required_margin": 20,
+        "test_reviewed": 6003,
+        "test_model_late": 4913,
+        "test_rule_late": 4957,
+        "test_adaptive_late": 4957,
+        "test_adaptive_precision": 0.8257537897717808,
+        "test_adaptive_recall": 0.6003391062129103
+      },
+      {
+        "capacity_percent": 43,
+        "method": "rule",
+        "validation_model_late": 3175,
+        "validation_rule_late": 3189,
+        "validation_required_margin": 20,
+        "test_reviewed": 6146,
+        "test_model_late": 4976,
+        "test_rule_late": 5019,
+        "test_adaptive_late": 5019,
+        "test_adaptive_precision": 0.816628701594533,
+        "test_adaptive_recall": 0.6078478866416374
+      },
+      {
+        "capacity_percent": 44,
+        "method": "rule",
+        "validation_model_late": 3221,
+        "validation_rule_late": 3228,
+        "validation_required_margin": 21,
+        "test_reviewed": 6289,
+        "test_model_late": 5032,
+        "test_rule_late": 5075,
+        "test_adaptive_late": 5075,
+        "test_adaptive_precision": 0.8069645412625218,
+        "test_adaptive_recall": 0.6146300108998426
+      },
+      {
+        "capacity_percent": 45,
+        "method": "rule",
+        "validation_model_late": 3257,
+        "validation_rule_late": 3266,
+        "validation_required_margin": 21,
+        "test_reviewed": 6432,
+        "test_model_late": 5084,
+        "test_rule_late": 5130,
+        "test_adaptive_late": 5130,
+        "test_adaptive_precision": 0.7975746268656716,
+        "test_adaptive_recall": 0.621291025796294
+      },
+      {
+        "capacity_percent": 46,
+        "method": "rule",
+        "validation_model_late": 3291,
+        "validation_rule_late": 3301,
+        "validation_required_margin": 22,
+        "test_reviewed": 6575,
+        "test_model_late": 5148,
+        "test_rule_late": 5184,
+        "test_adaptive_late": 5184,
+        "test_adaptive_precision": 0.7884410646387833,
+        "test_adaptive_recall": 0.6278309313309919
+      },
+      {
+        "capacity_percent": 47,
+        "method": "rule",
+        "validation_model_late": 3335,
+        "validation_rule_late": 3335,
+        "validation_required_margin": 22,
+        "test_reviewed": 6718,
+        "test_model_late": 5210,
+        "test_rule_late": 5243,
+        "test_adaptive_late": 5243,
+        "test_adaptive_precision": 0.7804406073236082,
+        "test_adaptive_recall": 0.6349763836744581
+      },
+      {
+        "capacity_percent": 48,
+        "method": "rule",
+        "validation_model_late": 3377,
+        "validation_rule_late": 3369,
+        "validation_required_margin": 23,
+        "test_reviewed": 6861,
+        "test_model_late": 5264,
+        "test_rule_late": 5298,
+        "test_adaptive_late": 5298,
+        "test_adaptive_precision": 0.7721906427634455,
+        "test_adaptive_recall": 0.6416373985709095
+      },
+      {
+        "capacity_percent": 49,
+        "method": "rule",
+        "validation_model_late": 3413,
+        "validation_rule_late": 3407,
+        "validation_required_margin": 23,
+        "test_reviewed": 7004,
+        "test_model_late": 5324,
+        "test_rule_late": 5350,
+        "test_adaptive_late": 5350,
+        "test_adaptive_precision": 0.7638492290119931,
+        "test_adaptive_recall": 0.6479350853821
+      },
+      {
+        "capacity_percent": 50,
+        "method": "rule",
+        "validation_model_late": 3454,
+        "validation_rule_late": 3445,
+        "validation_required_margin": 24,
+        "test_reviewed": 7147,
+        "test_model_late": 5385,
+        "test_rule_late": 5409,
+        "test_adaptive_late": 5409,
+        "test_adaptive_precision": 0.7568210437945991,
+        "test_adaptive_recall": 0.6550805377255662
+      },
+      {
+        "capacity_percent": 51,
+        "method": "rule",
+        "validation_model_late": 3496,
+        "validation_rule_late": 3483,
+        "validation_required_margin": 24,
+        "test_reviewed": 7290,
+        "test_model_late": 5441,
+        "test_rule_late": 5465,
+        "test_adaptive_late": 5465,
+        "test_adaptive_precision": 0.7496570644718793,
+        "test_adaptive_recall": 0.6618626619837713
+      },
+      {
+        "capacity_percent": 52,
+        "method": "rule",
+        "validation_model_late": 3533,
+        "validation_rule_late": 3526,
+        "validation_required_margin": 25,
+        "test_reviewed": 7433,
+        "test_model_late": 5514,
+        "test_rule_late": 5527,
+        "test_adaptive_late": 5527,
+        "test_adaptive_precision": 0.7435759451096462,
+        "test_adaptive_recall": 0.6693714424124985
+      },
+      {
+        "capacity_percent": 53,
+        "method": "rule",
+        "validation_model_late": 3572,
+        "validation_rule_late": 3563,
+        "validation_required_margin": 25,
+        "test_reviewed": 7576,
+        "test_model_late": 5572,
+        "test_rule_late": 5579,
+        "test_adaptive_late": 5579,
+        "test_adaptive_precision": 0.7364044350580782,
+        "test_adaptive_recall": 0.6756691292236889
+      },
+      {
+        "capacity_percent": 54,
+        "method": "rule",
+        "validation_model_late": 3600,
+        "validation_rule_late": 3602,
+        "validation_required_margin": 26,
+        "test_reviewed": 7719,
+        "test_model_late": 5634,
+        "test_rule_late": 5630,
+        "test_adaptive_late": 5630,
+        "test_adaptive_precision": 0.7293690892602669,
+        "test_adaptive_recall": 0.6818457066731258
+      },
+      {
+        "capacity_percent": 55,
+        "method": "rule",
+        "validation_model_late": 3636,
+        "validation_rule_late": 3635,
+        "validation_required_margin": 26,
+        "test_reviewed": 7862,
+        "test_model_late": 5688,
+        "test_rule_late": 5683,
+        "test_adaptive_late": 5683,
+        "test_adaptive_precision": 0.7228440600356143,
+        "test_adaptive_recall": 0.68826450284607
+      },
+      {
+        "capacity_percent": 56,
+        "method": "rule",
+        "validation_model_late": 3670,
+        "validation_rule_late": 3671,
+        "validation_required_margin": 26,
+        "test_reviewed": 8005,
+        "test_model_late": 5752,
+        "test_rule_late": 5744,
+        "test_adaptive_late": 5744,
+        "test_adaptive_precision": 0.7175515302935666,
+        "test_adaptive_recall": 0.6956521739130435
+      },
+      {
+        "capacity_percent": 57,
+        "method": "rule",
+        "validation_model_late": 3705,
+        "validation_rule_late": 3713,
+        "validation_required_margin": 27,
+        "test_reviewed": 8148,
+        "test_model_late": 5816,
+        "test_rule_late": 5804,
+        "test_adaptive_late": 5804,
+        "test_adaptive_precision": 0.7123220422189495,
+        "test_adaptive_recall": 0.7029187356182633
+      },
+      {
+        "capacity_percent": 58,
+        "method": "rule",
+        "validation_model_late": 3743,
+        "validation_rule_late": 3745,
+        "validation_required_margin": 27,
+        "test_reviewed": 8291,
+        "test_model_late": 5872,
+        "test_rule_late": 5864,
+        "test_adaptive_late": 5864,
+        "test_adaptive_precision": 0.7072729465685683,
+        "test_adaptive_recall": 0.7101852973234831
+      },
+      {
+        "capacity_percent": 59,
+        "method": "rule",
+        "validation_model_late": 3771,
+        "validation_rule_late": 3780,
+        "validation_required_margin": 28,
+        "test_reviewed": 8434,
+        "test_model_late": 5929,
+        "test_rule_late": 5918,
+        "test_adaptive_late": 5918,
+        "test_adaptive_precision": 0.7016836613706426,
+        "test_adaptive_recall": 0.716725202858181
+      },
+      {
+        "capacity_percent": 60,
+        "method": "rule",
+        "validation_model_late": 3806,
+        "validation_rule_late": 3817,
+        "validation_required_margin": 28,
+        "test_reviewed": 8577,
+        "test_model_late": 5981,
+        "test_rule_late": 5975,
+        "test_adaptive_late": 5975,
+        "test_adaptive_precision": 0.6966305234930629,
+        "test_adaptive_recall": 0.7236284364781398
+      },
+      {
+        "capacity_percent": 61,
+        "method": "rule",
+        "validation_model_late": 3840,
+        "validation_rule_late": 3857,
+        "validation_required_margin": 29,
+        "test_reviewed": 8719,
+        "test_model_late": 6036,
+        "test_rule_late": 6030,
+        "test_adaptive_late": 6030,
+        "test_adaptive_precision": 0.6915930726000689,
+        "test_adaptive_recall": 0.7302894513745912
+      },
+      {
+        "capacity_percent": 62,
+        "method": "rule",
+        "validation_model_late": 3872,
+        "validation_rule_late": 3893,
+        "validation_required_margin": 29,
+        "test_reviewed": 8862,
+        "test_model_late": 6102,
+        "test_rule_late": 6085,
+        "test_adaptive_late": 6085,
+        "test_adaptive_precision": 0.6866395847438501,
+        "test_adaptive_recall": 0.7369504662710428
+      },
+      {
+        "capacity_percent": 63,
+        "method": "rule",
+        "validation_model_late": 3904,
+        "validation_rule_late": 3933,
+        "validation_required_margin": 30,
+        "test_reviewed": 9005,
+        "test_model_late": 6157,
+        "test_rule_late": 6141,
+        "test_adaptive_late": 6141,
+        "test_adaptive_precision": 0.6819544697390338,
+        "test_adaptive_recall": 0.7437325905292479
+      },
+      {
+        "capacity_percent": 64,
+        "method": "rule",
+        "validation_model_late": 3940,
+        "validation_rule_late": 3968,
+        "validation_required_margin": 30,
+        "test_reviewed": 9148,
+        "test_model_late": 6222,
+        "test_rule_late": 6200,
+        "test_adaptive_late": 6200,
+        "test_adaptive_precision": 0.6777437691298644,
+        "test_adaptive_recall": 0.7508780428727141
+      },
+      {
+        "capacity_percent": 65,
+        "method": "rule",
+        "validation_model_late": 3978,
+        "validation_rule_late": 4006,
+        "validation_required_margin": 31,
+        "test_reviewed": 9291,
+        "test_model_late": 6280,
+        "test_rule_late": 6257,
+        "test_adaptive_late": 6257,
+        "test_adaptive_precision": 0.6734474222365731,
+        "test_adaptive_recall": 0.7577812764926729
+      },
+      {
+        "capacity_percent": 66,
+        "method": "rule",
+        "validation_model_late": 4011,
+        "validation_rule_late": 4038,
+        "validation_required_margin": 31,
+        "test_reviewed": 9434,
+        "test_model_late": 6338,
+        "test_rule_late": 6314,
+        "test_adaptive_late": 6314,
+        "test_adaptive_precision": 0.6692813228747085,
+        "test_adaptive_recall": 0.7646845101126317
+      },
+      {
+        "capacity_percent": 67,
+        "method": "rule",
+        "validation_model_late": 4052,
+        "validation_rule_late": 4077,
+        "validation_required_margin": 32,
+        "test_reviewed": 9577,
+        "test_model_late": 6396,
+        "test_rule_late": 6366,
+        "test_adaptive_late": 6366,
+        "test_adaptive_precision": 0.6647175524694581,
+        "test_adaptive_recall": 0.7709821969238222
+      },
+      {
+        "capacity_percent": 68,
+        "method": "rule",
+        "validation_model_late": 4090,
+        "validation_rule_late": 4108,
+        "validation_required_margin": 32,
+        "test_reviewed": 9720,
+        "test_model_late": 6452,
+        "test_rule_late": 6422,
+        "test_adaptive_late": 6422,
+        "test_adaptive_precision": 0.6606995884773662,
+        "test_adaptive_recall": 0.7777643211820273
+      },
+      {
+        "capacity_percent": 69,
+        "method": "rule",
+        "validation_model_late": 4128,
+        "validation_rule_late": 4141,
+        "validation_required_margin": 32,
+        "test_reviewed": 9863,
+        "test_model_late": 6509,
+        "test_rule_late": 6475,
+        "test_adaptive_late": 6475,
+        "test_adaptive_precision": 0.6564939673527325,
+        "test_adaptive_recall": 0.7841831173549716
+      },
+      {
+        "capacity_percent": 70,
+        "method": "rule",
+        "validation_model_late": 4166,
+        "validation_rule_late": 4181,
+        "validation_required_margin": 33,
+        "test_reviewed": 10006,
+        "test_model_late": 6560,
+        "test_rule_late": 6530,
+        "test_adaptive_late": 6530,
+        "test_adaptive_precision": 0.6526084349390365,
+        "test_adaptive_recall": 0.790844132251423
+      },
+      {
+        "capacity_percent": 71,
+        "method": "rule",
+        "validation_model_late": 4200,
+        "validation_rule_late": 4219,
+        "validation_required_margin": 33,
+        "test_reviewed": 10149,
+        "test_model_late": 6618,
+        "test_rule_late": 6588,
+        "test_adaptive_late": 6588,
+        "test_adaptive_precision": 0.649127992905705,
+        "test_adaptive_recall": 0.7978684752331355
+      },
+      {
+        "capacity_percent": 72,
+        "method": "rule",
+        "validation_model_late": 4235,
+        "validation_rule_late": 4252,
+        "validation_required_margin": 34,
+        "test_reviewed": 10292,
+        "test_model_late": 6670,
+        "test_rule_late": 6650,
+        "test_adaptive_late": 6650,
+        "test_adaptive_precision": 0.6461329187718616,
+        "test_adaptive_recall": 0.8053772556618627
+      },
+      {
+        "capacity_percent": 73,
+        "method": "rule",
+        "validation_model_late": 4271,
+        "validation_rule_late": 4289,
+        "validation_required_margin": 34,
+        "test_reviewed": 10435,
+        "test_model_late": 6725,
+        "test_rule_late": 6704,
+        "test_adaptive_late": 6704,
+        "test_adaptive_precision": 0.642453282223287,
+        "test_adaptive_recall": 0.8119171611965605
+      },
+      {
+        "capacity_percent": 74,
+        "method": "rule",
+        "validation_model_late": 4304,
+        "validation_rule_late": 4319,
+        "validation_required_margin": 35,
+        "test_reviewed": 10578,
+        "test_model_late": 6778,
+        "test_rule_late": 6759,
+        "test_adaptive_late": 6759,
+        "test_adaptive_precision": 0.6389676687464549,
+        "test_adaptive_recall": 0.818578176093012
+      },
+      {
+        "capacity_percent": 75,
+        "method": "rule",
+        "validation_model_late": 4335,
+        "validation_rule_late": 4352,
+        "validation_required_margin": 35,
+        "test_reviewed": 10721,
+        "test_model_late": 6834,
+        "test_rule_late": 6809,
+        "test_adaptive_late": 6809,
+        "test_adaptive_precision": 0.6351086652364518,
+        "test_adaptive_recall": 0.8246336441806952
+      },
+      {
+        "capacity_percent": 76,
+        "method": "rule",
+        "validation_model_late": 4379,
+        "validation_rule_late": 4391,
+        "validation_required_margin": 36,
+        "test_reviewed": 10864,
+        "test_model_late": 6892,
+        "test_rule_late": 6871,
+        "test_adaptive_late": 6871,
+        "test_adaptive_precision": 0.6324558173784978,
+        "test_adaptive_recall": 0.8321424246094223
+      },
+      {
+        "capacity_percent": 77,
+        "method": "rule",
+        "validation_model_late": 4416,
+        "validation_rule_late": 4426,
+        "validation_required_margin": 36,
+        "test_reviewed": 11007,
+        "test_model_late": 6953,
+        "test_rule_late": 6931,
+        "test_adaptive_late": 6931,
+        "test_adaptive_precision": 0.6296901971472699,
+        "test_adaptive_recall": 0.8394089863146421
+      },
+      {
+        "capacity_percent": 78,
+        "method": "rule",
+        "validation_model_late": 4458,
+        "validation_rule_late": 4461,
+        "validation_required_margin": 37,
+        "test_reviewed": 11150,
+        "test_model_late": 7002,
+        "test_rule_late": 6987,
+        "test_adaptive_late": 6987,
+        "test_adaptive_precision": 0.6266367713004485,
+        "test_adaptive_recall": 0.8461911105728472
+      },
+      {
+        "capacity_percent": 79,
+        "method": "rule",
+        "validation_model_late": 4503,
+        "validation_rule_late": 4495,
+        "validation_required_margin": 37,
+        "test_reviewed": 11293,
+        "test_model_late": 7074,
+        "test_rule_late": 7040,
+        "test_adaptive_late": 7040,
+        "test_adaptive_precision": 0.6233950234658638,
+        "test_adaptive_recall": 0.8526099067457914
+      },
+      {
+        "capacity_percent": 80,
+        "method": "rule",
+        "validation_model_late": 4543,
+        "validation_rule_late": 4529,
+        "validation_required_margin": 38,
+        "test_reviewed": 11436,
+        "test_model_late": 7126,
+        "test_rule_late": 7098,
+        "test_adaptive_late": 7098,
+        "test_adaptive_precision": 0.6206715634837355,
+        "test_adaptive_recall": 0.8596342497275039
+      },
+      {
+        "capacity_percent": 81,
+        "method": "rule",
+        "validation_model_late": 4577,
+        "validation_rule_late": 4564,
+        "validation_required_margin": 38,
+        "test_reviewed": 11578,
+        "test_model_late": 7193,
+        "test_rule_late": 7152,
+        "test_adaptive_late": 7152,
+        "test_adaptive_precision": 0.6177232682674036,
+        "test_adaptive_recall": 0.8661741552622018
+      },
+      {
+        "capacity_percent": 82,
+        "method": "rule",
+        "validation_model_late": 4615,
+        "validation_rule_late": 4598,
+        "validation_required_margin": 39,
+        "test_reviewed": 11721,
+        "test_model_late": 7258,
+        "test_rule_late": 7214,
+        "test_adaptive_late": 7214,
+        "test_adaptive_precision": 0.6154764951795921,
+        "test_adaptive_recall": 0.8736829356909289
+      },
+      {
+        "capacity_percent": 83,
+        "method": "rule",
+        "validation_model_late": 4655,
+        "validation_rule_late": 4640,
+        "validation_required_margin": 39,
+        "test_reviewed": 11864,
+        "test_model_late": 7310,
+        "test_rule_late": 7273,
+        "test_adaptive_late": 7273,
+        "test_adaptive_precision": 0.6130310182063385,
+        "test_adaptive_recall": 0.880828388034395
+      },
+      {
+        "capacity_percent": 84,
+        "method": "rule",
+        "validation_model_late": 4686,
+        "validation_rule_late": 4682,
+        "validation_required_margin": 39,
+        "test_reviewed": 12007,
+        "test_model_late": 7367,
+        "test_rule_late": 7332,
+        "test_adaptive_late": 7332,
+        "test_adaptive_precision": 0.6106437911218456,
+        "test_adaptive_recall": 0.8879738403778612
+      },
+      {
+        "capacity_percent": 85,
+        "method": "rule",
+        "validation_model_late": 4717,
+        "validation_rule_late": 4718,
+        "validation_required_margin": 40,
+        "test_reviewed": 12150,
+        "test_model_late": 7419,
+        "test_rule_late": 7391,
+        "test_adaptive_late": 7391,
+        "test_adaptive_precision": 0.6083127572016461,
+        "test_adaptive_recall": 0.8951192927213274
+      },
+      {
+        "capacity_percent": 86,
+        "method": "rule",
+        "validation_model_late": 4751,
+        "validation_rule_late": 4753,
+        "validation_required_margin": 40,
+        "test_reviewed": 12293,
+        "test_model_late": 7470,
+        "test_rule_late": 7451,
+        "test_adaptive_late": 7451,
+        "test_adaptive_precision": 0.606117302529895,
+        "test_adaptive_recall": 0.9023858544265472
+      },
+      {
+        "capacity_percent": 87,
+        "method": "rule",
+        "validation_model_late": 4789,
+        "validation_rule_late": 4789,
+        "validation_required_margin": 41,
+        "test_reviewed": 12436,
+        "test_model_late": 7525,
+        "test_rule_late": 7506,
+        "test_adaptive_late": 7506,
+        "test_adaptive_precision": 0.6035702798327437,
+        "test_adaptive_recall": 0.9090468693229987
+      },
+      {
+        "capacity_percent": 88,
+        "method": "rule",
+        "validation_model_late": 4822,
+        "validation_rule_late": 4828,
+        "validation_required_margin": 41,
+        "test_reviewed": 12579,
+        "test_model_late": 7580,
+        "test_rule_late": 7560,
+        "test_adaptive_late": 7560,
+        "test_adaptive_precision": 0.6010016694490818,
+        "test_adaptive_recall": 0.9155867748576965
+      },
+      {
+        "capacity_percent": 89,
+        "method": "rule",
+        "validation_model_late": 4869,
+        "validation_rule_late": 4869,
+        "validation_required_margin": 42,
+        "test_reviewed": 12722,
+        "test_model_late": 7631,
+        "test_rule_late": 7616,
+        "test_adaptive_late": 7616,
+        "test_adaptive_precision": 0.598648011318975,
+        "test_adaptive_recall": 0.9223688991159017
+      },
+      {
+        "capacity_percent": 90,
+        "method": "rule",
+        "validation_model_late": 4909,
+        "validation_rule_late": 4904,
+        "validation_required_margin": 42,
+        "test_reviewed": 12865,
+        "test_model_late": 7693,
+        "test_rule_late": 7672,
+        "test_adaptive_late": 7672,
+        "test_adaptive_precision": 0.5963466770307034,
+        "test_adaptive_recall": 0.9291510233741068
+      },
+      {
+        "capacity_percent": 91,
+        "method": "rule",
+        "validation_model_late": 4948,
+        "validation_rule_late": 4937,
+        "validation_required_margin": 43,
+        "test_reviewed": 13008,
+        "test_model_late": 7749,
+        "test_rule_late": 7732,
+        "test_adaptive_late": 7732,
+        "test_adaptive_precision": 0.5944034440344403,
+        "test_adaptive_recall": 0.9364175850793266
+      },
+      {
+        "capacity_percent": 92,
+        "method": "rule",
+        "validation_model_late": 4991,
+        "validation_rule_late": 4970,
+        "validation_required_margin": 43,
+        "test_reviewed": 13151,
+        "test_model_late": 7806,
+        "test_rule_late": 7789,
+        "test_adaptive_late": 7789,
+        "test_adaptive_precision": 0.5922743517603224,
+        "test_adaptive_recall": 0.9433208186992854
+      },
+      {
+        "capacity_percent": 93,
+        "method": "rule",
+        "validation_model_late": 5024,
+        "validation_rule_late": 5011,
+        "validation_required_margin": 44,
+        "test_reviewed": 13294,
+        "test_model_late": 7859,
+        "test_rule_late": 7847,
+        "test_adaptive_late": 7847,
+        "test_adaptive_precision": 0.5902662855423499,
+        "test_adaptive_recall": 0.9503451616809979
+      },
+      {
+        "capacity_percent": 94,
+        "method": "rule",
+        "validation_model_late": 5059,
+        "validation_rule_late": 5048,
+        "validation_required_margin": 44,
+        "test_reviewed": 13437,
+        "test_model_late": 7916,
+        "test_rule_late": 7902,
+        "test_adaptive_late": 7902,
+        "test_adaptive_precision": 0.5880776959142666,
+        "test_adaptive_recall": 0.9570061765774495
+      },
+      {
+        "capacity_percent": 95,
+        "method": "rule",
+        "validation_model_late": 5096,
+        "validation_rule_late": 5084,
+        "validation_required_margin": 45,
+        "test_reviewed": 13580,
+        "test_model_late": 7969,
+        "test_rule_late": 7962,
+        "test_adaptive_late": 7962,
+        "test_adaptive_precision": 0.5863033873343152,
+        "test_adaptive_recall": 0.9642727382826692
+      },
+      {
+        "capacity_percent": 96,
+        "method": "rule",
+        "validation_model_late": 5125,
+        "validation_rule_late": 5123,
+        "validation_required_margin": 45,
+        "test_reviewed": 13723,
+        "test_model_late": 8018,
+        "test_rule_late": 8021,
+        "test_adaptive_late": 8021,
+        "test_adaptive_precision": 0.5844931866210012,
+        "test_adaptive_recall": 0.9714181906261354
+      },
+      {
+        "capacity_percent": 97,
+        "method": "rule",
+        "validation_model_late": 5162,
+        "validation_rule_late": 5160,
+        "validation_required_margin": 45,
+        "test_reviewed": 13866,
+        "test_model_late": 8078,
+        "test_rule_late": 8082,
+        "test_adaptive_late": 8082,
+        "test_adaptive_precision": 0.5828645607961921,
+        "test_adaptive_recall": 0.9788058616931089
+      },
+      {
+        "capacity_percent": 98,
+        "method": "rule",
+        "validation_model_late": 5193,
+        "validation_rule_late": 5197,
+        "validation_required_margin": 46,
+        "test_reviewed": 14009,
+        "test_model_late": 8136,
+        "test_rule_late": 8141,
+        "test_adaptive_late": 8141,
+        "test_adaptive_precision": 0.5811264187308159,
+        "test_adaptive_recall": 0.985951314036575
+      },
+      {
+        "capacity_percent": 99,
+        "method": "rule",
+        "validation_model_late": 5234,
+        "validation_rule_late": 5236,
+        "validation_required_margin": 46,
+        "test_reviewed": 14152,
+        "test_model_late": 8195,
+        "test_rule_late": 8200,
+        "test_adaptive_late": 8200,
+        "test_adaptive_precision": 0.5794234030525721,
+        "test_adaptive_recall": 0.9930967663800412
+      },
+      {
+        "capacity_percent": 100,
+        "method": "rule",
+        "validation_model_late": 5267,
+        "validation_rule_late": 5267,
+        "validation_required_margin": 47,
+        "test_reviewed": 14295,
+        "test_model_late": 8257,
+        "test_rule_late": 8257,
+        "test_adaptive_late": 8257,
+        "test_adaptive_precision": 0.5776145505421476,
+        "test_adaptive_recall": 1.0
+      }
+    ],
+    "review_margin": 0.005,
+    "reference_rows": 41420,
+    "reference": {
+      "mode": {
+        "kind": "categorical",
+        "proportions": {
+          "First Class": 0.15323515210043456,
+          "Same Day": 0.05408015451472718,
+          "Second Class": 0.19478512795750846,
+          "Standard Class": 0.5978995654273298
+        }
+      },
+      "market": {
+        "kind": "categorical",
+        "proportions": {
+          "Africa": 0.07967165620473202,
+          "Europe": 0.23025108643167552,
+          "LATAM": 0.20758087880251086,
+          "Pacific Asia": 0.2767986479961371,
+          "USCA": 0.20569773056494448
+        }
+      },
+      "region": {
+        "kind": "categorical",
+        "proportions": {
+          "Canada": 0.006035731530661516,
+          "Caribbean": 0.03413809753742154,
+          "Central Africa": 0.011685176243360695,
+          "Central America": 0.11260260743602124,
+          "Central Asia": 0.0036455818445195556,
+          "East Africa": 0.01269917914051183,
+          "East of USA": 0.05608401738290681,
+          "Eastern Asia": 0.04826170931916948,
+          "Eastern Europe": 0.02626750362143892,
+          "North Africa": 0.022163206180589087,
+          "Northern Europe": 0.04427812650893288,
+          "Oceania": 0.07064220183486239,
+          "South America": 0.06084017382906808,
+          "South Asia": 0.05149686141960406,
+          "South of  USA ": 0.032472235634958956,
+          "Southeast Asia": 0.06294060840173829,
+          "Southern Africa": 0.008305166586190247,
+          "Southern Europe": 0.04198454852728151,
+          "US Center ": 0.04671656204732014,
+          "West Africa": 0.024818928054080154,
+          "West Asia": 0.03981168517624336,
+          "West of USA ": 0.06438918396909706,
+          "Western Europe": 0.11772090777402221
+        }
+      },
+      "scheduled_days": {
+        "kind": "numeric",
+        "edges": [
+          1.0,
+          2.0,
+          4.0
+        ],
+        "proportions": [
+          0.05408015451472718,
+          0.15323515210043456,
+          0.19478512795750846,
+          0.5978995654273298
+        ],
+        "min": 0.0,
+        "max": 4.0
+      },
+      "items": {
+        "kind": "numeric",
+        "edges": [
+          1.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          9.0,
+          10.0,
+          12.0
+        ],
+        "proportions": [
+          0.0,
+          0.1816030902945437,
+          0.07810236600676002,
+          0.08517624336069532,
+          0.09985514244326413,
+          0.08768710767745051,
+          0.15873973925639787,
+          0.07271849348140995,
+          0.10770159343312409,
+          0.12841622404635442
+        ],
+        "min": 1.0,
+        "max": 24.0
+      },
+      "basket_value": {
+        "kind": "numeric",
+        "edges": [
+          153.98000336,
+          259.980011,
+          374.94000435,
+          459.85000228,
+          559.880011565,
+          659.830004876,
+          769.880018059,
+          893.900021384,
+          1054.8610185769999
+        ],
+        "proportions": [
+          0.09995171414775471,
+          0.0994205697730565,
+          0.10060357315306614,
+          0.1,
+          0.10002414292612265,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "min": 9.989999771,
+        "max": 2039.79998776
+      },
+      "weekday": {
+        "kind": "numeric",
+        "edges": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0
+        ],
+        "proportions": [
+          0.0,
+          0.14174311926605504,
+          0.14128440366972478,
+          0.14162240463544182,
+          0.14398841139546112,
+          0.1438194109126026,
+          0.14401255432158377,
+          0.14352969579913086
+        ],
+        "min": 0.0,
+        "max": 6.0
+      },
+      "month": {
+        "kind": "numeric",
+        "edges": [
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          7.0,
+          8.0,
+          9.0,
+          10.0,
+          11.0
+        ],
+        "proportions": [
+          0.08592467407049735,
+          0.07810236600676002,
+          0.0855866731047803,
+          0.08247223563495895,
+          0.16788990825688074,
+          0.0850072428778368,
+          0.08517624336069532,
+          0.08295509415741188,
+          0.08573153066151618,
+          0.16115403186866248
+        ],
+        "min": 1.0,
+        "max": 12.0
+      }
+    },
+    "method": "At each review budget, choose gradient boosting only if validation captures at least two additional late cases and at least 0.5 percentage points more of reviewed orders; otherwise use train-only shipping-mode rate. Test used as retrospective audit, never selection.",
+    "audit_note": "This held-out period has been inspected during iterative development; an independent prospective dataset remains necessary.",
+    "drift_note": "Jensen\u2013Shannon divergence is bounded 0\u20131; heuristic watch threshold 0.10 and high threshold 0.25, not validated failure predictors. Small batches are noisy."
+  }
+}

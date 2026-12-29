@@ -1,0 +1,26 @@
+/* C — editorial technical journal. Ink, fine rules and typographic contrast. */
+:root{--page:#f6f5fa;--surface:#fff;--ink:#20243b;--muted:#626782;--line:#dedfe9;--blue:#4859b9;--blue-soft:#edeefc;--green:#237f71;--shadow:0 2px 12px #262c5209}
+body{background:linear-gradient(90deg,#e4e2ed44 1px,transparent 1px),var(--page);background-size:56px 56px}
+.top{background:#fdfcff;border-bottom:1px solid #b7b9d1;box-shadow:none}
+.brand{font-weight:750;letter-spacing:-.035em;color:#20243b}.logo{background:#343953;border-radius:7px;box-shadow:none}
+.nav{background:transparent;border:0;gap:4px;padding:0;overflow:auto}.nav button{height:44px;color:#535a77;border-radius:4px}.nav button[aria-selected=true]{background:#edeefc;color:#33449f;box-shadow:none}.nav button[aria-selected=true]::after{width:34px;border-radius:0;background:#4859b9}
+.top .live{background:transparent;border-color:#d2d3e0;border-radius:5px}
+.surface{border-radius:9px;box-shadow:inset 0 0 0 1px #dddfe9;background:var(--surface)}
+.primary{background:#4859b9;color:#fff;border-radius:6px;box-shadow:none}.primary:hover{background:#3748a8}.secondary{border-radius:6px;box-shadow:inset 0 0 0 1px #d5d7e6}
+.eyebrow{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;color:#5a6284}
+#overview .ov-hero h1,#queue .q-heading h2,#score .p-heading h2,#lab .l-head h2,#training .t-header h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.055em;line-height:1.02}
+#overview .ov-heading,#queue .q-heading,#score .p-heading,#lab .l-head,#training .t-header{border-bottom:1px solid #b9bed6;padding-bottom:18px}
+#overview .ov-hero,#queue .q-hero,#lab .l-research,#training .t-console,#training .t-result,#training .t-finale{border-radius:10px}
+#overview .ov-signal,#queue .q-signal,#score .p-score,#lab .l-research,#training .t-console,#training .t-result,#training .t-score,#training .t-finale{background:linear-gradient(120deg,#242b50,#333a61);border-color:#7a82b6}
+#lab .l-rich-gain,#training .t-seal strong{color:#a9e4d7;text-shadow:none}
+#lab .l-spark-track i{background:#c0d2fb}
+#lab .l-research .l-meter i,#training .t-race-row i{background:#a6b5f6}
+#lab .l-rich-bars .new .l-meter i,#training .t-race-row.win i{background:#9de0cd}
+#lab .l-rich-bars .new{background:#a8d8cd12;border-color:#9acfc1}
+#lab .l-vmetrics article{border-left:1px solid #c8cbdc}
+#training .t-flow,#training .t-pass{border-radius:6px}
+#training .t-console-orbits i{border-color:#b1bde680}
+#training .t-console-orbits span{color:#d6ddf7}
+#score .p-score .arc,#training .t-score .arc{stroke:#bec9ff}
+.field input,.field select,.drop{border-radius:5px}
+@media(prefers-color-scheme:dark){:root{--page:#181a2b;--surface:#24273a;--ink:#f2f2fb;--muted:#c4c5dc;--line:#454966;--blue:#b5bfff;--blue-soft:#393e62}body{background:var(--page)}.top{background:#202337;border-color:#4c5070}.brand{color:#f4f4fa}.nav button{color:#d1d5ef}.nav button[aria-selected=true]{background:#373d62;color:#d5dcff}.surface{box-shadow:inset 0 0 0 1px #454966}.eyebrow{color:#c5c8ea}.secondary{box-shadow:inset 0 0 0 1px #494e70}}

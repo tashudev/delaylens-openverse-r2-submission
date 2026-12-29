@@ -1,0 +1,374 @@
+{
+  "protocol": "Order-time features only, fixed validation mean capture at 15/20/25/30/35% budgets; same historical audit previously inspected. No production inference schema changes. Availability of extra fields in actual use requires verification.",
+  "features": [
+    "mode",
+    "market",
+    "region",
+    "category",
+    "department",
+    "country",
+    "scheduled_days",
+    "items",
+    "basket_value",
+    "weekday",
+    "month",
+    "distinct_categories",
+    "line_count",
+    "unit_price_mean",
+    "unit_price_max",
+    "order_hour"
+  ],
+  "runs": [
+    {
+      "name": "Feature enriched booster 15",
+      "validation": {
+        "ap": 0.8529985271907694,
+        "brier": 0.17568800996218972,
+        "captures": {
+          "15": 1391,
+          "20": 1813,
+          "25": 2170,
+          "30": 2539,
+          "35": 2918
+        },
+        "mean_capture": 2166.2
+      }
+    },
+    {
+      "name": "Feature enriched booster 31",
+      "validation": {
+        "ap": 0.8529108961659055,
+        "brier": 0.17609107716118752,
+        "captures": {
+          "15": 1391,
+          "20": 1817,
+          "25": 2178,
+          "30": 2537,
+          "35": 2921
+        },
+        "mean_capture": 2168.8
+      }
+    },
+    {
+      "name": "Feature enriched logistic",
+      "validation": {
+        "ap": 0.8353390271300596,
+        "brier": 0.18899602888064712,
+        "captures": {
+          "15": 1391,
+          "20": 1761,
+          "25": 2133,
+          "30": 2486,
+          "35": 2866
+        },
+        "mean_capture": 2127.4
+      }
+    }
+  ],
+  "slices": [
+    {
+      "dimension": "month",
+      "name": "2017-06",
+      "n": 625,
+      "late": 362,
+      "challenger_ap": 0.8517958764317224,
+      "original_ap": 0.8395172086299095,
+      "rule_ap": 0.7799344451902721,
+      "challenger_caught_at_global_20": 127,
+      "rule_caught_at_global_20": 187
+    },
+    {
+      "dimension": "month",
+      "name": "2017-07",
+      "n": 1776,
+      "late": 1024,
+      "challenger_ap": 0.8625795384622632,
+      "original_ap": 0.8309148623666971,
+      "rule_ap": 0.7899324054836754,
+      "challenger_caught_at_global_20": 362,
+      "rule_caught_at_global_20": 545
+    },
+    {
+      "dimension": "month",
+      "name": "2017-08",
+      "n": 1768,
+      "late": 1021,
+      "challenger_ap": 0.8646551828786126,
+      "original_ap": 0.8357793994515824,
+      "rule_ap": 0.7911726028192008,
+      "challenger_caught_at_global_20": 347,
+      "rule_caught_at_global_20": 445
+    },
+    {
+      "dimension": "month",
+      "name": "2017-09",
+      "n": 1723,
+      "late": 991,
+      "challenger_ap": 0.8578706523436304,
+      "original_ap": 0.8367810249965226,
+      "rule_ap": 0.7865440951289673,
+      "challenger_caught_at_global_20": 343,
+      "rule_caught_at_global_20": 256
+    },
+    {
+      "dimension": "month",
+      "name": "2017-10",
+      "n": 2101,
+      "late": 1191,
+      "challenger_ap": 0.853828877877015,
+      "original_ap": 0.8334644979176791,
+      "rule_ap": 0.785890855296244,
+      "challenger_caught_at_global_20": 396,
+      "rule_caught_at_global_20": 342
+    },
+    {
+      "dimension": "month",
+      "name": "2017-11",
+      "n": 2055,
+      "late": 1187,
+      "challenger_ap": 0.8578792158484094,
+      "original_ap": 0.8374774626961807,
+      "rule_ap": 0.7877956181680305,
+      "challenger_caught_at_global_20": 393,
+      "rule_caught_at_global_20": 310
+    },
+    {
+      "dimension": "month",
+      "name": "2017-12",
+      "n": 2124,
+      "late": 1235,
+      "challenger_ap": 0.8605721831601741,
+      "original_ap": 0.8306494424703423,
+      "rule_ap": 0.7866565225220573,
+      "challenger_caught_at_global_20": 421,
+      "rule_caught_at_global_20": 313
+    },
+    {
+      "dimension": "month",
+      "name": "2018-01",
+      "n": 2123,
+      "late": 1246,
+      "challenger_ap": 0.8628437859809829,
+      "original_ap": 0.8381978563818286,
+      "rule_ap": 0.7938067697603837,
+      "challenger_caught_at_global_20": 428,
+      "rule_caught_at_global_20": 328
+    },
+    {
+      "dimension": "mode",
+      "name": "First Class",
+      "n": 2184,
+      "late": 2184,
+      "challenger_ap": null,
+      "original_ap": null,
+      "rule_ap": null,
+      "challenger_caught_at_global_20": 2184,
+      "rule_caught_at_global_20": 2184
+    },
+    {
+      "dimension": "mode",
+      "name": "Same Day",
+      "n": 803,
+      "late": 433,
+      "challenger_ap": 1.0,
+      "original_ap": 0.5644371879382987,
+      "rule_ap": 0.539227895392279,
+      "challenger_caught_at_global_20": 433,
+      "rule_caught_at_global_20": 0
+    },
+    {
+      "dimension": "mode",
+      "name": "Second Class",
+      "n": 2811,
+      "late": 2258,
+      "challenger_ap": 0.8027389918886456,
+      "original_ap": 0.8050270793221391,
+      "rule_ap": 0.8032728566346496,
+      "challenger_caught_at_global_20": 200,
+      "rule_caught_at_global_20": 542
+    },
+    {
+      "dimension": "mode",
+      "name": "Standard Class",
+      "n": 8497,
+      "late": 3382,
+      "challenger_ap": 0.40042329147415245,
+      "original_ap": 0.4050290949707802,
+      "rule_ap": 0.39802283158761914,
+      "challenger_caught_at_global_20": 0,
+      "rule_caught_at_global_20": 0
+    },
+    {
+      "dimension": "market",
+      "name": "Europe",
+      "n": 8675,
+      "late": 4991,
+      "challenger_ap": 0.8604235296521228,
+      "original_ap": 0.8362501707634084,
+      "rule_ap": 0.7884751561535279,
+      "challenger_caught_at_global_20": 1707,
+      "rule_caught_at_global_20": 1875
+    },
+    {
+      "dimension": "market",
+      "name": "Pacific Asia",
+      "n": 5620,
+      "late": 3266,
+      "challenger_ap": 0.8592578622481625,
+      "original_ap": 0.836239408748837,
+      "rule_ap": 0.7882407996347022,
+      "challenger_caught_at_global_20": 1110,
+      "rule_caught_at_global_20": 851
+    },
+    {
+      "dimension": "region",
+      "name": "Eastern Asia",
+      "n": 1316,
+      "late": 765,
+      "challenger_ap": 0.8654052208297477,
+      "original_ap": 0.8344331989784421,
+      "rule_ap": 0.7931432807608216,
+      "challenger_caught_at_global_20": 285,
+      "rule_caught_at_global_20": 208
+    },
+    {
+      "dimension": "region",
+      "name": "Northern Europe",
+      "n": 1831,
+      "late": 1029,
+      "challenger_ap": 0.8545312254112246,
+      "original_ap": 0.8204589021241904,
+      "rule_ap": 0.7745550042912497,
+      "challenger_caught_at_global_20": 340,
+      "rule_caught_at_global_20": 370
+    },
+    {
+      "dimension": "region",
+      "name": "Oceania",
+      "n": 1436,
+      "late": 832,
+      "challenger_ap": 0.856225347312239,
+      "original_ap": 0.8260293726536717,
+      "rule_ap": 0.7835159909886318,
+      "challenger_caught_at_global_20": 277,
+      "rule_caught_at_global_20": 212
+    },
+    {
+      "dimension": "region",
+      "name": "South Asia",
+      "n": 1119,
+      "late": 649,
+      "challenger_ap": 0.8586057433504239,
+      "original_ap": 0.8398452452414038,
+      "rule_ap": 0.7945756528582044,
+      "challenger_caught_at_global_20": 230,
+      "rule_caught_at_global_20": 174
+    },
+    {
+      "dimension": "region",
+      "name": "Southeast Asia",
+      "n": 1749,
+      "late": 1020,
+      "challenger_ap": 0.8553144026415294,
+      "original_ap": 0.8289009778283635,
+      "rule_ap": 0.7841868323661603,
+      "challenger_caught_at_global_20": 318,
+      "rule_caught_at_global_20": 257
+    },
+    {
+      "dimension": "region",
+      "name": "Southern Europe",
+      "n": 1773,
+      "late": 1003,
+      "challenger_ap": 0.8566819678725173,
+      "original_ap": 0.8331695678953412,
+      "rule_ap": 0.7880163006226161,
+      "challenger_caught_at_global_20": 334,
+      "rule_caught_at_global_20": 361
+    },
+    {
+      "dimension": "region",
+      "name": "Western Europe",
+      "n": 5071,
+      "late": 2959,
+      "challenger_ap": 0.8637604952172592,
+      "original_ap": 0.8403441696280771,
+      "rule_ap": 0.7935351033458823,
+      "challenger_caught_at_global_20": 1033,
+      "rule_caught_at_global_20": 1144
+    }
+  ],
+  "research_model_sha256": "198b22cb2c79dcf0b794e377a998e7cbfea19530fd16fc3418c09594f156950c",
+  "global_20_week_block_bootstrap": {
+    "weeks": 33,
+    "observed_difference": 91,
+    "percentile_95_interval": [
+      -239.0,
+      410.02499999999964
+    ],
+    "note": "Descriptive paired weekly block resampling of already fixed selected sets; does not refit or rerank or establish prospective confidence."
+  },
+  "selected": "Feature enriched booster 31",
+  "original_validation": {
+    "ap": 0.8309986769466038,
+    "brier": 0.18939796557832794,
+    "captures": {
+      "15": 1391,
+      "20": 1769,
+      "25": 2141,
+      "30": 2501,
+      "35": 2835
+    },
+    "mean_capture": 2127.4
+  },
+  "rule_validation": {
+    "ap": 0.7805066235432367,
+    "brier": 0.1892424823828959,
+    "captures": {
+      "15": 1391,
+      "20": 1768,
+      "25": 2129,
+      "30": 2499,
+      "35": 2840
+    },
+    "mean_capture": 2125.4
+  },
+  "audit_test": {
+    "selected_enriched": {
+      "ap": 0.8600478876245619,
+      "brier": 0.17442285500723878,
+      "captures": {
+        "15": 2144,
+        "20": 2817,
+        "25": 3374,
+        "30": 3961,
+        "35": 4536
+      },
+      "mean_capture": 3366.4
+    },
+    "original": {
+      "ap": 0.8372376874571228,
+      "brier": 0.18825959460329203,
+      "captures": {
+        "15": 2144,
+        "20": 2722,
+        "25": 3298,
+        "30": 3872,
+        "35": 4448
+      },
+      "mean_capture": 3296.8
+    },
+    "rule": {
+      "ap": 0.7883707317276512,
+      "brier": 0.18782961022138292,
+      "captures": {
+        "15": 2144,
+        "20": 2726,
+        "25": 3298,
+        "30": 3872,
+        "35": 4444
+      },
+      "mean_capture": 3296.8
+    }
+  }
+}
